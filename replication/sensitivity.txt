@@ -1,0 +1,14 @@
+cells                      [('XXZ', 8), ('XXZ', 12), ('ISING', 8), ('ISING', 12)]
+Full Z paper                (0.572, 0.567, 0.687, 0.724)
+  per-budget head            [np.float64(0.549), np.float64(0.566), np.float64(0.687), np.float64(0.737)]
+  one head, budgets pooled   [np.float64(0.549), np.float64(0.566), np.float64(0.688), np.float64(0.736)]
+  one head, 64 copies        [np.float64(0.55), np.float64(0.566), np.float64(0.68), np.float64(0.724)]
+  train on 16 states         [np.float64(0.549), np.float64(0.565), np.float64(0.685), np.float64(0.736)]
+  test grid as development   [np.float64(0.767), np.float64(0.831), np.float64(0.985), np.float64(0.997)]
+XOR split paper                (0.568, 0.564, 0.679, 0.708)
+  per-budget head            [np.float64(0.546), np.float64(0.565), np.float64(0.672), np.float64(0.714)]
+  one head, budgets pooled   [np.float64(0.547), np.float64(0.566), np.float64(0.671), np.float64(0.709)]
+  one head, 64 copies        [np.float64(0.549), np.float64(0.562), np.float64(0.675), np.float64(0.719)]
+  train on 16 states         [np.float64(0.546), np.float64(0.563), np.float64(0.67), np.float64(0.714)]
+  test grid as development   [np.float64(0.757), np.float64(0.818), np.float64(0.979), np.float64(0.992)]
+grid SD, Full Z [0.0104 0.0137 0.0205 0.0298] SE for 8 grids [0.0037 0.0048 0.0072 0.0105]
