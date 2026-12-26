@@ -35,7 +35,7 @@ json.dump(out, open(os.path.join(H, "summary.json"), "w"), indent=1)
 # ---- Fig. 2 at final print size
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Nimbus Roman", "Times New Roman", "STIXGeneral"], "mathtext.fontset": "stix", "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
     "legend.fontsize": 7, "axes.linewidth": .6, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#666666", "xtick.color": "#444444", "ytick.color": "#444444", "text.color": "#191919", "axes.labelcolor": "#191919", "pdf.fonttype": 42})
-fig, ax = plt.subplots(1, 4, figsize=(7.16, 1.95), gridspec_kw=dict(wspace=.42, left=.062, right=.995, bottom=.2, top=.89))
+fig, ax = plt.subplots(1, 4, figsize=(7.16, 1.92), gridspec_kw=dict(wspace=.56, left=.06, right=.995, bottom=.2, top=.9))
 M = (("Full Z", "Full Z", "#f47230", "s"), ("XOR physics", "XOR physics", "#00b894", "D"), ("M2", "M2", "#257de0", "o"), ("QR", "QRNN", "#6a4ce2", "^"))
 for a, f, t in zip(ax[:2], FAM, "ab"):
     for j, (m, l, c, k) in enumerate(M):
@@ -45,7 +45,7 @@ ax[0].set_ylabel("Macro-F1", labelpad=1); ax[0].legend(frameon=False, loc="upper
 G = {"XXZ": ("#1757ac", "o"), "ISING": ("#ec4647", "s")}; a = ax[2]; a.axhspan(-.03, .03, color="#efefef", lw=0); a.axhline(0, color="#999999", lw=.6)
 for j, f in enumerate(FAM):
     t = np.array([out[f"M2-Full Z {f}{N}"] for N in NS]); a.errorbar(np.arange(3)+(j-.5)*.18, t[:, 0], [t[:, 0]-t[:, 1], t[:, 2]-t[:, 0]], color=G[f][0], marker=G[f][1], ms=4.2, lw=0, elinewidth=1.2, mec="white", mew=.4, label=LAB[f])
-a.set_xticks(range(3), NS); a.set_xlim(-.5, 2.5); a.set_xlabel("Qubits, $N$"); a.set_ylabel(r"M2 $-$ Full Z, $S_{\mathrm{low}}$", labelpad=1); a.set_title(r"(c) Paired difference"); lo = min(-.045, a.get_ylim()[0]); a.set_ylim(lo, .045); a.text(2.46, .0315, r"margin $\pm0.03$", ha="right", va="bottom", fontsize=7, color="#666666"); a.legend(frameon=False, loc="lower left", handlelength=1, labelspacing=.25, borderaxespad=.1)
+a.set_xticks(range(3), NS); a.set_xlim(-.5, 2.5); a.set_xlabel("Qubits, $N$"); a.set_ylabel(r"M2 $-$ Full Z, $S_{\mathrm{low}}$", labelpad=2); a.set_title(r"(c) Paired difference"); a.set_ylim(-.052, .042); a.set_yticks([-.04, -.02, 0, .02, .04]); a.text(1, .0265, r"margin $\pm0.03$", ha="center", va="top", fontsize=7, color="#666666"); a.legend(frameon=False, loc="lower center", ncol=2, handlelength=.8, columnspacing=1.6, handletextpad=.5, borderaxespad=.1)
 a = ax[3]; a.axhline(0, color="#999999", lw=.6)
 for f in FAM:
     for c, ls, face in (("zero M2", "-", G[f][0]), ("selected M2", "--", "white")):
