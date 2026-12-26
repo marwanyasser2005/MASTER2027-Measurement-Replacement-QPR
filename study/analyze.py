@@ -35,13 +35,13 @@ json.dump(out, open(os.path.join(H, "summary.json"), "w"), indent=1)
 # ---- Fig. 2 at final print size
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Nimbus Roman", "Times New Roman", "STIXGeneral"], "mathtext.fontset": "stix", "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
     "legend.fontsize": 7, "axes.linewidth": .6, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#666666", "xtick.color": "#444444", "ytick.color": "#444444", "text.color": "#191919", "axes.labelcolor": "#191919", "pdf.fonttype": 42})
-fig, ax = plt.subplots(1, 4, figsize=(7.16, 1.95), gridspec_kw=dict(wspace=.42, left=.055, right=.995, bottom=.2, top=.89))
+fig, ax = plt.subplots(1, 4, figsize=(7.16, 1.95), gridspec_kw=dict(wspace=.42, left=.062, right=.995, bottom=.2, top=.89))
 M = (("Full Z", "Full Z", "#f47230", "s"), ("XOR physics", "XOR physics", "#00b894", "D"), ("M2", "M2", "#257de0", "o"), ("QR", "QRNN", "#6a4ce2", "^"))
 for a, f, t in zip(ax[:2], FAM, "ab"):
     for j, (m, l, c, k) in enumerate(M):
         F = np.array([r["res"][m]["F"] for r in sel(f, 12)]); a.errorbar(np.arange(5) + (j-1.5)*.07, F.mean(0), 1.96*F.std(0, ddof=1)/len(F)**.5, color=c, marker=k, ms=3.6, lw=1.2, elinewidth=.8, mec="white", mew=.4, label=l)
     a.set_xticks(range(5), BS); a.set_xlabel("Copies per state, $B$"); a.set_title(f"({t}) {LAB[f]}, $N=12$"); a.grid(axis="y", lw=.4, color="#e3e3e3"); a.set_axisbelow(True)
-ax[0].set_ylabel("Macro-F1", labelpad=2); ax[0].legend(frameon=False, loc="upper left", handlelength=1.6, labelspacing=.25, borderaxespad=.1)
+ax[0].set_ylabel("Macro-F1", labelpad=1); ax[0].legend(frameon=False, loc="upper left", handlelength=1.6, labelspacing=.25, borderaxespad=.1)
 G = {"XXZ": ("#1757ac", "o"), "ISING": ("#ec4647", "s")}; a = ax[2]; a.axhspan(-.03, .03, color="#efefef", lw=0); a.axhline(0, color="#999999", lw=.6)
 for j, f in enumerate(FAM):
     t = np.array([out[f"M2-Full Z {f}{N}"] for N in NS]); a.errorbar(np.arange(3)+(j-.5)*.18, t[:, 0], [t[:, 0]-t[:, 1], t[:, 2]-t[:, 0]], color=G[f][0], marker=G[f][1], ms=4.2, lw=0, elinewidth=1.2, mec="white", mew=.4, label=LAB[f])
@@ -50,5 +50,5 @@ a = ax[3]; a.axhline(0, color="#999999", lw=.6)
 for f in FAM:
     for c, ls, face in (("zero M2", "-", G[f][0]), ("selected M2", "--", "white")):
         t = np.array(D[f, 12, c]); a.errorbar(PS, t[:, 0], [t[:, 0]-t[:, 1], t[:, 2]-t[:, 0]], color=G[f][0], ls=ls, marker=G[f][1], ms=3.6, mfc=face, mew=.8, mec=G[f][0], lw=1.2, elinewidth=.8, label=f"{LAB[f]}, {'zero angles' if c == 'zero M2' else 'selected'}")
-a.set_xlabel("CNOT fault probability (%)"); a.set_ylabel("Circuit $-$ control, macro-F1", labelpad=1); a.set_title("(d) Shared noise, $N=12$"); a.legend(frameon=False, loc="lower left", handlelength=2.2, labelspacing=.25, borderaxespad=.1)
+a.set_xlabel("CNOT fault probability (%)"); a.set_ylabel("Circuit $-$ control, macro-F1", labelpad=1); a.set_title("(d) Shared noise, $N=12$"); a.set_ylim(-.47, .03); a.legend(frameon=False, loc="lower left", handlelength=2.2, labelspacing=.25, borderaxespad=.1)
 for e in ("pdf", "png"): fig.savefig(os.path.join(H, "fig2_results."+e), dpi=300)

@@ -1,0 +1,64 @@
+{'XXZ8': 64, 'XXZ10': 64, 'XXZ12': 64, 'ISING8': 64, 'ISING10': 64, 'ISING12': 64}
+
+Table I: mean S_low (standard error)
+M2           0.542 (0.002)  0.546 (0.002)  0.554 (0.002)  0.671 (0.003)  0.695 (0.004)  0.717 (0.003)
+QR           0.538 (0.001)  0.542 (0.001)  0.551 (0.002)  0.647 (0.003)  0.668 (0.003)  0.687 (0.002)
+XOR split    0.548 (0.001)  0.554 (0.001)  0.562 (0.002)  0.678 (0.003)  0.699 (0.003)  0.722 (0.003)
+XOR shared   0.552 (0.001)  0.554 (0.002)  0.563 (0.002)  0.684 (0.003)  0.709 (0.003)  0.728 (0.003)
+XOR physics  0.553 (0.001)  0.555 (0.001)  0.566 (0.002)  0.688 (0.003)  0.713 (0.003)  0.739 (0.003)
+Full Z       0.551 (0.001)  0.554 (0.002)  0.566 (0.002)  0.689 (0.003)  0.717 (0.003)  0.743 (0.003)
+XZ           0.541 (0.002)  0.546 (0.002)  0.555 (0.002)  0.684 (0.003)  0.712 (0.004)  0.735 (0.003)
+
+Paired contrasts, 95% bootstrap interval, smallest margin
+M2 minus Full Z                XXZ    8 -0.0085 [-0.0124, -0.0047] margin 0.0124 | inside 0.03: True
+M2 minus Full Z                XXZ    10 -0.0085 [-0.0119, -0.0051] margin 0.0119 | inside 0.03: True
+M2 minus Full Z                XXZ    12 -0.0122 [-0.0162, -0.0083] margin 0.0162 | inside 0.03: True
+M2 minus Full Z                Ising  8 -0.0179 [-0.0221, -0.0138] margin 0.0221 | inside 0.03: True
+M2 minus Full Z                Ising  10 -0.0213 [-0.0252, -0.0175] margin 0.0252 | inside 0.03: True
+M2 minus Full Z                Ising  12 -0.0253 [-0.0293, -0.0214] margin 0.0293 | inside 0.03: True
+XOR shared minus XOR split     XXZ    8 +0.0038 [+0.0009, +0.0066] margin 0.0066 | inside 0.03: True
+XOR shared minus XOR split     XXZ    10 -0.0003 [-0.0035, +0.0028] margin 0.0035 | inside 0.03: True
+XOR shared minus XOR split     XXZ    12 +0.0010 [-0.0020, +0.0040] margin 0.0040 | inside 0.03: True
+XOR shared minus XOR split     Ising  8 +0.0052 [+0.0017, +0.0088] margin 0.0088 | inside 0.03: True
+XOR shared minus XOR split     Ising  10 +0.0099 [+0.0068, +0.0129] margin 0.0129 | inside 0.03: True
+XOR shared minus XOR split     Ising  12 +0.0058 [+0.0028, +0.0089] margin 0.0089 | inside 0.03: True
+XOR physics minus XOR shared   XXZ    8 +0.0005 [-0.0020, +0.0028] margin 0.0028 | inside 0.03: True
+XOR physics minus XOR shared   XXZ    10 +0.0009 [-0.0020, +0.0038] margin 0.0038 | inside 0.03: True
+XOR physics minus XOR shared   XXZ    12 +0.0032 [-0.0002, +0.0066] margin 0.0066 | inside 0.03: True
+XOR physics minus XOR shared   Ising  8 +0.0048 [+0.0016, +0.0082] margin 0.0082 | inside 0.03: True
+XOR physics minus XOR shared   Ising  10 +0.0046 [+0.0013, +0.0079] margin 0.0079 | inside 0.03: True
+XOR physics minus XOR shared   Ising  12 +0.0109 [+0.0081, +0.0136] margin 0.0136 | inside 0.03: True
+M2 minus XOR split             XXZ    8 -0.0060 [-0.0095, -0.0026] margin 0.0095 | inside 0.03: True
+M2 minus XOR split             XXZ    10 -0.0088 [-0.0122, -0.0055] margin 0.0122 | inside 0.03: True
+M2 minus XOR split             XXZ    12 -0.0083 [-0.0118, -0.0049] margin 0.0118 | inside 0.03: True
+M2 minus XOR split             Ising  8 -0.0077 [-0.0119, -0.0036] margin 0.0119 | inside 0.03: True
+M2 minus XOR split             Ising  10 -0.0034 [-0.0070, +0.0002] margin 0.0070 | inside 0.03: True
+M2 minus XOR split             Ising  12 -0.0043 [-0.0089, -0.0000] margin 0.0089 | inside 0.03: True
+QR minus Full Z                XXZ    8 -0.0133 [-0.0166, -0.0101] margin 0.0166 | inside 0.03: True
+QR minus Full Z                XXZ    10 -0.0118 [-0.0142, -0.0093] margin 0.0142 | inside 0.03: True
+QR minus Full Z                XXZ    12 -0.0149 [-0.0182, -0.0115] margin 0.0182 | inside 0.03: True
+QR minus Full Z                Ising  8 -0.0418 [-0.0461, -0.0376] margin 0.0461 | inside 0.03: False
+QR minus Full Z                Ising  10 -0.0489 [-0.0524, -0.0454] margin 0.0524 | inside 0.03: False
+QR minus Full Z                Ising  12 -0.0559 [-0.0591, -0.0527] margin 0.0591 | inside 0.03: False
+
+Stronger search, N=12
+M2 wide minus Full Z XXZ -0.0107 [-0.0155, -0.0062]
+M2 wide minus M2 XXZ +0.0015 [-0.0034, +0.0061]
+M2 wide minus Full Z Ising -0.0274 [-0.0321, -0.0229]
+M2 wide minus M2 Ising -0.0021 [-0.0078, +0.0035]
+
+Unlimited copies, macro-F1
+Full Z [0.94  0.886 0.838 0.986 0.986 0.99 ]
+M2 [0.923 0.927 0.911 0.891 0.911 0.927]
+
+Noise, 16 copies, circuit minus direct control under the same faults
+XXZ 12 zero M2      grids 64 | control 0.488 | circuit [0.482 0.465 0.448 0.412 0.359] | diff p=0 -0.006 [-0.012, +0.001] | p=5% -0.129 [-0.136, -0.122]
+XXZ 12 selected M2  grids 16 | control 0.505 | circuit [0.495 0.487 0.462 0.438 0.38 ] | diff p=0 -0.010 [-0.031, +0.010] | p=5% -0.125 [-0.150, -0.096]
+      clean: M2 0.578, Full Z 0.593
+XXZ 8 selected M2  grids 64 | control 0.520 | circuit [0.506 0.498 0.485 0.464 0.409] | diff p=0 -0.014 [-0.021, -0.007] | p=5% -0.111 [-0.122, -0.100]
+      clean: M2 0.560, Full Z 0.576
+Ising 12 zero M2      grids 64 | control 0.645 | circuit [0.648 0.618 0.591 0.535 0.407] | diff p=0 +0.003 [-0.003, +0.010] | p=5% -0.238 [-0.245, -0.231]
+Ising 12 selected M2  grids 16 | control 0.682 | circuit [0.661 0.621 0.61  0.548 0.428] | diff p=0 -0.021 [-0.033, -0.008] | p=5% -0.254 [-0.281, -0.218]
+      clean: M2 0.785, Full Z 0.796
+Ising 8 selected M2  grids 64 | control 0.628 | circuit [0.647 0.633 0.614 0.585 0.497] | diff p=0 +0.020 [+0.005, +0.035] | p=5% -0.131 [-0.159, -0.100]
+      clean: M2 0.725, Full Z 0.744
