@@ -1,0 +1,27 @@
+== Equations (1), (2): random unitaries and random input states
+effects positive and complete: smallest eigenvalue -6.3e-16, completeness error 1.1e-15; diagonals form a column-stochastic K
+== Equations (3), (4): exact total variation against the bounds
+max(TV - eps) = -5.03e-06, max(TV_B - bound) for B=2,3: {2: '-1.04e-05', 3: '-1.58e-05'} (nonpositive means the bound held in 400 instances) | largest TV/eps 0.366
+theta1=1e-5: eps 3.8284e-05, 64-copy bound 0.00245, B*eps 0.00245 | theta1=0.1: eps 0.3863, 64-copy bound 1-2.7e-14
+== Equation (5): uniqueness and normalization
+K recovered from KA and columns of QA^-1 sum to one for any stochastic Q: max error 4.4e-15 (positivity is the only remaining condition)
+== Off-diagonal targets: equality on basis inputs is not enough
+basis inputs agree by construction, but for (|0000>+|1000>)/sqrt2 the bin probabilities differ by up to 0.284
+== QRNN block used in the proof
+  N=4 theta=0.3 block/sign [[0.955336, -0.29552], [-0.29552, -0.955336]] expected [[0.955336, -0.29552], [-0.29552, -0.955336]]
+  N=4 theta=1.1 block/sign [[0.453596, -0.891207], [-0.891207, -0.453596]] expected [[0.453596, -0.891207], [-0.891207, -0.453596]]
+  N=6 theta=0.3 block/sign [[0.955336, -0.29552], [-0.29552, -0.955336]] expected [[0.955336, -0.29552], [-0.29552, -0.955336]]
+  N=6 theta=1.1 block/sign [[0.453596, -0.891207], [-0.891207, -0.453596]] expected [[0.453596, -0.891207], [-0.891207, -0.453596]]
+  N=8 theta=0.3 block/sign [[0.955336, -0.29552], [-0.29552, -0.955336]] expected [[0.955336, -0.29552], [-0.29552, -0.955336]]
+  N=8 theta=1.1 block/sign [[0.453596, -0.891207], [-0.891207, -0.453596]] expected [[0.453596, -0.891207], [-0.891207, -0.453596]]
+== Noise simulators against an exact density matrix written independently (N=6, study fault rates)
+  random angles view 0 p=0.00 | trajectories: chi2 p-value 0.029, max deviation 0.0016
+  random angles view 0 p=0.05 | trajectories: chi2 p-value 0.952, max deviation 0.0005
+  random angles view 1 p=0.00 | trajectories: chi2 p-value 0.223, max deviation 0.0010
+  random angles view 1 p=0.05 | trajectories: chi2 p-value 0.912, max deviation 0.0006
+  zero angles   view 0 p=0.00 | trajectories: chi2 p-value 0.228, max deviation 0.0008 | bit trajectories: chi2 p-value 0.788
+  zero angles   view 0 p=0.05 | trajectories: chi2 p-value 0.217, max deviation 0.0004 | bit trajectories: chi2 p-value 0.428
+  zero angles   view 1 p=0.00 | trajectories: chi2 p-value 0.652, max deviation 0.0006 | bit trajectories: chi2 p-value 0.755
+  zero angles   view 1 p=0.05 | trajectories: chi2 p-value 0.484, max deviation 0.0007 | bit trajectories: chi2 p-value 0.455
+== One changed prediction and macro-F1 (32 test states, 16 per label)
+change from correcting one state: all tables 0.0142 to 0.0659; when 6 to 14 of 16 are correct per label 0.0267 to 0.0390; 1/32 = 0.03125

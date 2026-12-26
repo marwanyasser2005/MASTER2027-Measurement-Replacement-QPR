@@ -1,0 +1,4 @@
+prime 268435537 | primitive 16th roots 8
+view 0: bins 10 | exact passes 160 of 32768 | monomial 160 | passes that are monomial 160
+view 1: bins 10 | exact passes 160 of 32768 | monomial 160 | passes that are monomial 160
+both views: 160 | family 1: 128 | family 2: 32 | exact pass set equals the two families: True | monomial set equals the pass set: True | 28 s

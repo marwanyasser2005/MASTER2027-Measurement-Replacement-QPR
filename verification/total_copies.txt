@@ -1,0 +1,43 @@
+
+=== XXZ N=10 grid=1
+seeded generators, in order: [[3001, 10, 1, 1], [3002, 10, 1, 1]] | unseeded ones created by scipy.eigsh and never used, because a start vector is given: 64
+ground states: development 32 final 32 | final parameters equal any development parameter: False
+order: dev states at log (1, 94) | objectives (97, 3173) | FINAL STATES (3197, 3290) | first final head fit 3295
+  selection finished before final states were generated: True | final heads fitted after final states were generated: True
+objective calls: {'M2': 64, 'QR': 64, 'XOR split': 1, 'XOR shared': 1, 'XOR physics': 1, 'Full Z': 1, 'XZ': 3} | states per objective (train, validate): {(16, 8)} | distinct (train, validate) sets: 1
+selection copies in total: 207360 | per objective: 1536 | M2 and QRNN each: 98304 | wide search: 0
+final stage, first method, sequence of (event, amount): [['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144]]
+
+=== XXZ N=8 grid=1
+seeded generators, in order: [[3001, 8, 1, 1], [3002, 8, 1, 1]] | unseeded ones created by scipy.eigsh and never used, because a start vector is given: 64
+ground states: development 32 final 32 | final parameters equal any development parameter: False
+order: dev states at log (1, 94) | objectives (97, 3173) | FINAL STATES (3197, 3290) | first final head fit 3295
+  selection finished before final states were generated: True | final heads fitted after final states were generated: True
+objective calls: {'M2': 64, 'QR': 64, 'XOR split': 1, 'XOR shared': 1, 'XOR physics': 1, 'Full Z': 1, 'XZ': 3} | states per objective (train, validate): {(16, 8)} | distinct (train, validate) sets: 1
+selection copies in total: 207360 | per objective: 1536 | M2 and QRNN each: 98304 | wide search: 0
+final stage, first method, sequence of (event, amount): [['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144]]
+
+=== ISING N=12 grid=20
+seeded generators, in order: [[3001, 12, 20, 0], [3001, 12, 20, 0, 7], [3002, 12, 20, 0]] | unseeded ones created by scipy.eigsh and never used, because a start vector is given: 64
+ground states: development 32 final 32 | final parameters equal any development parameter: False
+order: dev states at log (1, 94) | objectives (97, 9062) | FINAL STATES (9086, 9179) | first final head fit 9184
+  selection finished before final states were generated: True | final heads fitted after final states were generated: True
+objective calls: {'M2': 320, 'QR': 64, 'XOR split': 1, 'XOR shared': 1, 'XOR physics': 1, 'Full Z': 1, 'XZ': 3} | states per objective (train, validate): {(16, 8)} | distinct (train, validate) sets: 1
+selection copies in total: 600576 | per objective: 1536 | M2 and QRNN each: 98304 | wide search: 393216
+final stage, first method, sequence of (event, amount): [['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144]]
+
+=== ISING N=12 grid=3
+seeded generators, in order: [[3001, 12, 3, 0], [3001, 12, 3, 0, 7], [3002, 12, 3, 0]] | unseeded ones created by scipy.eigsh and never used, because a start vector is given: 64
+ground states: development 32 final 32 | final parameters equal any development parameter: False
+order: dev states at log (1, 94) | objectives (97, 9062) | FINAL STATES (9086, 9179) | first final head fit 9184
+  selection finished before final states were generated: True | final heads fitted after final states were generated: True
+objective calls: {'M2': 320, 'QR': 64, 'XOR split': 1, 'XOR shared': 1, 'XOR physics': 1, 'Full Z': 1, 'XZ': 3} | states per objective (train, validate): {(16, 8)} | distinct (train, validate) sets: 1
+selection copies in total: 600576 | per objective: 1536 | M2 and QRNN each: 98304 | wide search: 393216
+final stage, first method, sequence of (event, amount): [['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144], ['fit', 5], ['copies', 12288], ['copies', 12288], ['score', 5], ['copies', 6144], ['copies', 6144]]
+
+== all copies per study
+('XXZ', 8, 1) counted 1534464 | expected 1534464 | equal True
+('XXZ', 10, 1) counted 1497600 | expected 1497600 | equal True
+('ISING', 12, 20) counted 2112000 | expected 2112000 | equal True
+('ISING', 12, 3) counted 2148864 | expected 2148864 | equal True
+scores: per grid 1497600 at N=8,10 and 2075136 at N=12 | all 384 studies 649003008 | noise study 10616832 | total 659619840

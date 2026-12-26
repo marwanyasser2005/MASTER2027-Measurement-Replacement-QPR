@@ -1,0 +1,26 @@
+M2       XXZ    8 {'zero': 12, 'family 1, not zero': 20, 'family 2': 0, 'no pass': 32} | exact passes 32 of 64 | first 16 grids: 
+M2       XXZ    10 {'zero': 13, 'family 1, not zero': 27, 'family 2': 0, 'no pass': 24} | exact passes 40 of 64 | first 16 grids: 
+M2       XXZ    12 {'zero': 15, 'family 1, not zero': 21, 'family 2': 0, 'no pass': 28} | exact passes 36 of 64 | first 16 grids: {'zero': 2, 'family 1, not zero': 7, 'family 2': 0, 'no pass': 7}
+M2       ISING  8 {'zero': 20, 'family 1, not zero': 18, 'family 2': 0, 'no pass': 26} | exact passes 38 of 64 | first 16 grids: 
+M2       ISING  10 {'zero': 25, 'family 1, not zero': 23, 'family 2': 0, 'no pass': 16} | exact passes 48 of 64 | first 16 grids: 
+M2       ISING  12 {'zero': 42, 'family 1, not zero': 7, 'family 2': 0, 'no pass': 15} | exact passes 49 of 64 | first 16 grids: {'zero': 12, 'family 1, not zero': 2, 'family 2': 0, 'no pass': 2}
+M2 wide  XXZ    12 {'zero': 7, 'family 1, not zero': 16, 'family 2': 0, 'no pass': 41} | exact passes 23 of 64 | first 16 grids: {'zero': 3, 'family 1, not zero': 2, 'family 2': 0, 'no pass': 11}
+M2 wide  ISING  12 {'zero': 36, 'family 1, not zero': 14, 'family 2': 0, 'no pass': 14} | exact passes 50 of 64 | first 16 grids: {'zero': 10, 'family 1, not zero': 6, 'family 2': 0, 'no pass': 0}
+
+primary contrast split by selected circuit type (post hoc)
+XXZ 8 | M2-Full Z: passing circuits -0.0027 [-0.0071, +0.0017] n=32 | others -0.0144 [-0.0197, -0.0087] n=32 | M2-XOR split: passing +0.0001 [-0.0040, +0.0039] | others -0.0120 [-0.0169, -0.0073]
+XXZ 10 | M2-Full Z: passing circuits -0.0031 [-0.0067, +0.0004] n=40 | others -0.0176 [-0.0224, -0.0126] n=24 | M2-XOR split: passing -0.0032 [-0.0068, +0.0004] | others -0.0181 [-0.0229, -0.0136]
+XXZ 12 | M2-Full Z: passing circuits -0.0064 [-0.0110, -0.0019] n=36 | others -0.0196 [-0.0249, -0.0140] n=28 | M2-XOR split: passing -0.0029 [-0.0070, +0.0012] | others -0.0153 [-0.0199, -0.0108]
+ISING 8 | M2-Full Z: passing circuits -0.0143 [-0.0190, -0.0095] n=38 | others -0.0232 [-0.0302, -0.0162] n=26 | M2-XOR split: passing -0.0047 [-0.0084, -0.0007] | others -0.0122 [-0.0203, -0.0040]
+ISING 10 | M2-Full Z: passing circuits -0.0163 [-0.0202, -0.0125] n=48 | others -0.0362 [-0.0417, -0.0310] n=16 | M2-XOR split: passing +0.0015 [-0.0021, +0.0051] | others -0.0183 [-0.0227, -0.0138]
+ISING 12 | M2-Full Z: passing circuits -0.0207 [-0.0237, -0.0180] n=49 | others -0.0400 [-0.0503, -0.0296] n=15 | M2-XOR split: passing +0.0007 [-0.0029, +0.0042] | others -0.0207 [-0.0317, -0.0090]
+
+selected-angle noise split the same way
+XXZ 8 p = 0 | all -0.0139 [-0.0211, -0.0067] n=64 | nonpassing circuits only -0.0044 [-0.0135, +0.0049] n=32 | passing -0.0234 [-0.0336, -0.0133] n=32
+XXZ 8 p = 0.05 | all -0.1110 [-0.1220, -0.0998] n=64 | nonpassing circuits only -0.0852 [-0.0981, -0.0718] n=32 | passing -0.1368 [-0.1489, -0.1238] n=32
+XXZ 12 p = 0 | all -0.0104 [-0.0312, +0.0104] n=16 | nonpassing circuits only +0.0140 [-0.0108, +0.0393] n=7 | passing -0.0293 [-0.0527, -0.0040] n=9
+XXZ 12 p = 0.05 | all -0.1252 [-0.1503, -0.0956] n=16 | nonpassing circuits only -0.0879 [-0.1339, -0.0375] n=7 | passing -0.1542 [-0.1682, -0.1395] n=9
+ISING 8 p = 0 | all +0.0198 [+0.0049, +0.0355] n=64 | nonpassing circuits only +0.0741 [+0.0547, +0.0931] n=26 | passing -0.0174 [-0.0285, -0.0058] n=38
+ISING 8 p = 0.05 | all -0.1306 [-0.1594, -0.1002] n=64 | nonpassing circuits only -0.0087 [-0.0433, +0.0249] n=26 | passing -0.2141 [-0.2253, -0.2025] n=38
+ISING 12 p = 0 | all -0.0208 [-0.0328, -0.0081] n=16 | nonpassing circuits only n=2 n=2 | passing -0.0262 [-0.0376, -0.0143] n=14
+ISING 12 p = 0.05 | all -0.2537 [-0.2813, -0.2183] n=16 | nonpassing circuits only n=2 n=2 | passing -0.2775 [-0.2872, -0.2673] n=14

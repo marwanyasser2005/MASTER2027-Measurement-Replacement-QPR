@@ -1,0 +1,11 @@
+M2 - Full Z XXZ   N= 8 grids=24  -0.01157 [-0.01857, -0.00484]
+M2 - Full Z XXZ   N=12 grids=24  -0.01055 [-0.01683, -0.00474]
+M2 - Full Z ISING N= 8 grids=24  -0.02013 [-0.02517, -0.01512]
+M2 - Full Z ISING N=12 grids=24  -0.02633 [-0.03366, -0.01903]
+
+Random streams. replicate.py draws development parameters from default_rng([s, N, grid, fam]) and final distances from default_rng([s+1, N, grid, fam]).
+final uniforms of run 2027 versus development uniforms of run 2028: largest difference over 32 grids 6.7e-16 -> IDENTICAL
+final uniforms of run 2028 versus development uniforms of run 2029: largest difference over 32 grids 7.8e-16 -> IDENTICAL
+
+Main study (study.py) uses [3001, ...] for development and [3002, ...] for the final test, and no run with seed 3002 or 3000 exists, so no overlap occurs there.
+distinct main-study generators: 1152 of 1152

@@ -1,0 +1,16 @@
+('ISING', 8) states 4096 | max residual |Hv-Ev| 8.5e-15 | norm error 4.4e-16 | max energy error against free fermions 7.1e-15 | max parity error 3.6e-15
+('ISING', 10) states 4096 | max residual |Hv-Ev| 2.1e-14 | norm error 4.4e-16 | max energy error against free fermions 1.2e-14 | max parity error 9.8e-15
+('ISING', 12) states 4096 | max residual |Hv-Ev| 2.8e-14 | norm error 6.7e-16 | max energy error against free fermions 2.5e-14 | max parity error 2.7e-14
+('XXZ', 8) states 4096 | max residual |Hv-Ev| 1.6e-14 | norm error 4.4e-16 | amplitude outside the zero-magnetization sector 0.0e+00 | spin-flip symmetry error 1.4e-15
+('XXZ', 10) states 4096 | max residual |Hv-Ev| 2.8e-14 | norm error 4.4e-16 | amplitude outside the zero-magnetization sector 0.0e+00 | spin-flip symmetry error 3.9e-15
+('XXZ', 12) states 4096 | max residual |Hv-Ev| 3.1e-14 | norm error 4.4e-16 | amplitude outside the zero-magnetization sector 0.0e+00 | spin-flip symmetry error 9.3e-15
+XXZ N=8 Delta=0.35 global E0 -11.74069203 sector E0 -11.74069203 gap 1.1760
+XXZ N=8 Delta=0.75 global E0 -13.43172082 sector E0 -13.43172082 gap 1.7008
+XXZ N=8 Delta=1.00 global E0 -14.60437364 sector E0 -14.60437364 gap 2.0907
+XXZ N=8 Delta=1.25 global E0 -15.86561170 sector E0 -15.86561170 gap 1.7859
+XXZ N=8 Delta=1.65 global E0 -18.06397607 sector E0 -18.06397607 gap 1.3478
+XXZ N=10 Delta=0.35 global E0 -14.52796518 sector E0 -14.52796518 gap 0.9388
+XXZ N=10 Delta=0.75 global E0 -16.61294537 sector E0 -16.61294537 gap 1.3666
+XXZ N=10 Delta=1.00 global E0 -18.06178542 sector E0 -18.06178542 gap 1.6930
+XXZ N=10 Delta=1.25 global E0 -19.62367084 sector E0 -19.62367084 gap 1.4098
+XXZ N=10 Delta=1.65 global E0 -22.35833944 sector E0 -22.35833944 gap 0.9964

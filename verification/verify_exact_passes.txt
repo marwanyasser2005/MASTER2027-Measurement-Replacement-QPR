@@ -1,0 +1,89 @@
+M2: distinct off-diagonal coefficients (up to sign) of the evolved pair sums
+  N=4, first-qubit sum A: strings 34
+      IIXI -> -c5 s1
+      IXYX -> c2 c2 c3 c4 s5
+      IXYZ -> c2 c3 c4 s2 s5
+      IZYX -> c2 c3 c4 s2 s5
+      IZYZ -> c3 c4 s2 s2 s5
+      XIII -> -c5 s1
+      XXYX -> c2 s1 s2 s4 s5
+      XXYZ -> s1 s2 s2 s4 s5
+      XYYX -> c2 c4 s1 s3 s5
+      XYYZ -> c4 s1 s2 s3 s5
+      XZYX -> -c2 c2 s1 s4 s5
+      XZYZ -> -c2 s1 s2 s4 s5
+      YXIX -> c2 c2 c3 c4 s5
+      YXIZ -> c2 c3 c4 s2 s5
+      YXXX -> c2 s1 s2 s4 s5
+      YXXY -> c2 c4 s1 s3 s5
+      YXXZ -> -c2 c2 s1 s4 s5
+      YXZX -> -c1 c2 s2 s4 s5
+      YXZY -> -c1 c2 c4 s3 s5
+      YXZZ -> c1 c2 c2 s4 s5
+      YZIX -> c2 c3 c4 s2 s5
+      YZIZ -> c3 c4 s2 s2 s5
+      YZXX -> s1 s2 s2 s4 s5
+      YZXY -> c4 s1 s2 s3 s5
+      YZXZ -> -c2 s1 s2 s4 s5
+      YZZX -> -c1 s2 s2 s4 s5
+      YZZY -> -c1 c4 s2 s3 s5
+      YZZZ -> c1 c2 s2 s4 s5
+      ZXYX -> -c1 c2 s2 s4 s5
+      ZXYZ -> -c1 s2 s2 s4 s5
+      ZYYX -> -c1 c2 c4 s3 s5
+      ZYYZ -> -c1 c4 s2 s3 s5
+      ZZYX -> c1 c2 c2 s4 s5
+      ZZYZ -> c1 c2 s2 s4 s5
+  N=4, second-qubit sum B: strings 28
+      IXXI -> c2 c3 s1 s4
+      IXZI -> -c1 c2 c3 s4
+      IZXI -> c3 s1 s2 s4
+      XIIX -> c2 c3 s1 s4
+      XIIZ -> c3 s1 s2 s4
+      XIXX -> -c4 s1 s1 s2
+      XIXY -> s1 s1 s3 s4
+      XIXZ -> c2 c4 s1 s1
+      XIZX -> c1 c4 s1 s2
+      XIZY -> -c1 s1 s3 s4
+      XIZZ -> -c1 c2 c4 s1
+      XXXI -> -c4 s1 s1 s2
+      XXZI -> c1 c4 s1 s2
+      XYXI -> s1 s1 s3 s4
+      XYZI -> -c1 s1 s3 s4
+      XZXI -> c2 c4 s1 s1
+      XZZI -> -c1 c2 c4 s1
+      ZIIX -> -c1 c2 c3 s4
+      ZIXX -> c1 c4 s1 s2
+      ZIXY -> -c1 s1 s3 s4
+      ZIXZ -> -c1 c2 c4 s1
+      ZIZX -> -c1 c1 c4 s2
+      ZIZY -> c1 c1 s3 s4
+      ZXXI -> c1 c4 s1 s2
+      ZXZI -> -c1 c1 c4 s2
+      ZYXI -> -c1 s1 s3 s4
+      ZYZI -> c1 c1 s3 s4
+      ZZXI -> -c1 c2 c4 s1
+  N=4 view 0: off-diagonal strings A 34, B 28, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=4 view 1: off-diagonal strings A 34, B 28, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=6 view 0: off-diagonal strings A 51, B 42, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=6 view 1: off-diagonal strings A 51, B 42, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=8 view 0: off-diagonal strings A 68, B 56, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=8 view 1: off-diagonal strings A 68, B 56, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=10 view 0: off-diagonal strings A 85, B 70, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=10 view 1: off-diagonal strings A 85, B 70, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=12 view 0: off-diagonal strings A 102, B 84, coefficient set equal to N=4: True, every coefficient a single monomial: True
+  N=12 view 1: off-diagonal strings A 102, B 84, coefficient set equal to N=4: True, every coefficient a single monomial: True
+
+QRNN: images of the single-qubit Z operators
+  N=4 view 0: qubits with an off-diagonal image: [3] | images of the others: ['IIIZ', 'IIZI', 'IZII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.5000
+  N=4 view 1: qubits with an off-diagonal image: [0] | images of the others: ['IIZI', 'IZII', 'ZIII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.5000
+  N=6 view 0: qubits with an off-diagonal image: [5] | images of the others: ['IIIIIZ', 'IIIIZI', 'IIIZII', 'IIZIII', 'IZIIII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.2500
+  N=6 view 1: qubits with an off-diagonal image: [0] | images of the others: ['IIIIZI', 'IIIZII', 'IIZIII', 'IZIIII', 'ZIIIII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.2500
+  N=8 view 0: qubits with an off-diagonal image: [7] | images of the others: ['IIIIIIIZ', 'IIIIIIZI', 'IIIIIZII', 'IIIIZIII', 'IIIZIIII', 'IIZIIIII', 'IZIIIIII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.1250
+  N=8 view 1: qubits with an off-diagonal image: [0] | images of the others: ['IIIIIIZI', 'IIIIIZII', 'IIIIZIII', 'IIIZIIII', 'IIZIIIII', 'IZIIIIII', 'ZIIIIIII']
+     largest off-diagonal coefficient vanishes only at theta/pi = [0. 1. 2.] | lower bound max|coef|/|sin(theta)| over the grid: 0.1250

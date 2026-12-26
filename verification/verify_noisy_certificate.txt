@@ -1,0 +1,50 @@
+agreement with dense matrices, N=4,6,8: 7.327471962526033e-15
+
+Readout noise only (p=0). Smallest entry of K; stochastic feasibility needs >= 0. 'mean' is the largest |sum_s g(s)K(s|z)| for g = mean second-qubit Z; a stochastic K cannot exceed 1
+ N view bins |   r=0.005 min K, mean (theory)   |   r=0.010 min K, mean (theory)   |   r=0.020 min K, mean (theory)   |   r=0.050 min K, mean (theory)   |
+ family 1
+  4  0    10 | -0.01005  1.02030 (1.02030) | -0.02021  1.04123 (1.04123) | -0.04087  1.08507 (1.08507) | -0.10614  1.23457 (1.23457)
+  4  1    10 | -0.01005  1.02030 (1.02030) | -0.02021  1.04123 (1.04123) | -0.04087  1.08507 (1.08507) | -0.10614  1.23457 (1.23457)
+  6  0    24 | -0.01508  1.02030 (1.02030) | -0.03031  1.04123 (1.04123) | -0.06130  1.08507 (1.08507) | -0.15921  1.23457 (1.23457)
+  6  1    24 | -0.01508  1.02030 (1.02030) | -0.03031  1.04123 (1.04123) | -0.06130  1.08507 (1.08507) | -0.15921  1.23457 (1.23457)
+  8  0    51 | -0.02010  1.02030 (1.02030) | -0.04042  1.04123 (1.04123) | -0.08177  1.08507 (1.08507) | -0.21288  1.23457 (1.23457)
+  8  1    51 | -0.02010  1.02030 (1.02030) | -0.04042  1.04123 (1.04123) | -0.08177  1.08507 (1.08507) | -0.21288  1.23457 (1.23457)
+ 10  0    96 | -0.02513  1.02030 (1.02030) | -0.05053  1.04123 (1.04123) | -0.10225  1.08507 (1.08507) | -0.26683  1.23457 (1.23457)
+ 10  1    96 | -0.02513  1.02030 (1.02030) | -0.05053  1.04123 (1.04123) | -0.10225  1.08507 (1.08507) | -0.26683  1.23457 (1.23457)
+ 12  0   166 | -0.03016  1.02030 (1.02030) | -0.06064  1.04123 (1.04123) | -0.12276  1.08507 (1.08507) | -0.32109  1.23457 (1.23457)
+ 12  1   166 | -0.03016  1.02030 (1.02030) | -0.06064  1.04123 (1.04123) | -0.12276  1.08507 (1.08507) | -0.32109  1.23457 (1.23457)
+ family 2
+  4  0    10 | -0.01005  1.01010 (1.01010) | -0.02021  1.02041 (1.02041) | -0.04085  1.04167 (1.04167) | -0.10585  1.11111 (1.11111)
+  4  1    10 | -0.01005  1.01010 (1.01010) | -0.02021  1.02041 (1.02041) | -0.04085  1.04167 (1.04167) | -0.10585  1.11111 (1.11111)
+  6  0    24 | -0.01508  1.01010 (1.01010) | -0.03031  1.02041 (1.02041) | -0.06130  1.04167 (1.04167) | -0.15921  1.11111 (1.11111)
+  6  1    24 | -0.01508  1.01010 (1.01010) | -0.03031  1.02041 (1.02041) | -0.06130  1.04167 (1.04167) | -0.15921  1.11111 (1.11111)
+  8  0    51 | -0.02010  1.01010 (1.01010) | -0.04042  1.02041 (1.02041) | -0.08177  1.04167 (1.04167) | -0.21288  1.11111 (1.11111)
+  8  1    51 | -0.02010  1.01010 (1.01010) | -0.04042  1.02041 (1.02041) | -0.08177  1.04167 (1.04167) | -0.21288  1.11111 (1.11111)
+ 10  0    96 | -0.02513  1.01010 (1.01010) | -0.05053  1.02041 (1.02041) | -0.10225  1.04167 (1.04167) | -0.26683  1.11111 (1.11111)
+ 10  1    96 | -0.02513  1.01010 (1.01010) | -0.05053  1.02041 (1.02041) | -0.10225  1.04167 (1.04167) | -0.26683  1.11111 (1.11111)
+ 12  0   166 | -0.03016  1.01010 (1.01010) | -0.06064  1.02041 (1.02041) | -0.12276  1.04167 (1.04167) | -0.32109  1.11111 (1.11111)
+ 12  1   166 | -0.03016  1.01010 (1.01010) | -0.06064  1.02041 (1.02041) | -0.12276  1.04167 (1.04167) | -0.32109  1.11111 (1.11111)
+
+Conditions of Fig. 2(d): N=12, readout 0.02, shared preparation flips 0.01 (they cancel), CNOT Pauli faults p
+N=4 p=0.000 | view 0 min K -0.04087, negative entries 24 of 160, mean 1.0851 (theory 1.0851) | view 1 min K -0.04087, negative entries 24 of 160, mean 1.0851 (theory 1.0851)
+N=4 p=0.005 | view 0 min K -0.03757, negative entries 24 of 160, mean 1.0678 (theory 1.0678) | view 1 min K -0.03757, negative entries 24 of 160, mean 1.0678 (theory 1.0678)
+N=4 p=0.010 | view 0 min K -0.03432, negative entries 24 of 160, mean 1.0507 (theory 1.0507) | view 1 min K -0.03432, negative entries 24 of 160, mean 1.0507 (theory 1.0507)
+N=4 p=0.020 | view 0 min K -0.02798, negative entries 24 of 160, mean 1.0171 (theory 1.0171) | view 1 min K -0.02798, negative entries 24 of 160, mean 1.0171 (theory 1.0171)
+N=4 p=0.050 | view 0 min K -0.01006, negative entries 12 of 160, mean 0.9206 (theory 0.9206) | view 1 min K -0.01006, negative entries 12 of 160, mean 0.9206 (theory 0.9206)
+N=8 p=0.000 | view 0 min K -0.08177, negative entries 2516 of 13056, mean 1.0851 (theory 1.0851) | view 1 min K -0.08177, negative entries 2516 of 13056, mean 1.0851 (theory 1.0851)
+N=8 p=0.005 | view 0 min K -0.07398, negative entries 4528 of 13056, mean 1.0678 (theory 1.0678) | view 1 min K -0.07398, negative entries 4528 of 13056, mean 1.0678 (theory 1.0678)
+N=8 p=0.010 | view 0 min K -0.06650, negative entries 4500 of 13056, mean 1.0507 (theory 1.0507) | view 1 min K -0.06650, negative entries 4500 of 13056, mean 1.0507 (theory 1.0507)
+N=8 p=0.020 | view 0 min K -0.05247, negative entries 4100 of 13056, mean 1.0171 (theory 1.0171) | view 1 min K -0.05247, negative entries 4100 of 13056, mean 1.0171 (theory 1.0171)
+N=8 p=0.050 | view 0 min K -0.01710, negative entries 1928 of 13056, mean 0.9206 (theory 0.9206) | view 1 min K -0.01710, negative entries 1928 of 13056, mean 0.9206 (theory 0.9206)
+N=12 p=0.000 | view 0 min K -0.12276, negative entries 144484 of 679936, mean 1.0851 (theory 1.0851) | view 1 min K -0.12276, negative entries 144484 of 679936, mean 1.0851 (theory 1.0851)
+N=12 p=0.005 | view 0 min K -0.10929, negative entries 298296 of 679936, mean 1.0678 (theory 1.0678) | view 1 min K -0.10929, negative entries 298296 of 679936, mean 1.0678 (theory 1.0678)
+N=12 p=0.010 | view 0 min K -0.09668, negative entries 284996 of 679936, mean 1.0507 (theory 1.0507) | view 1 min K -0.09668, negative entries 284996 of 679936, mean 1.0507 (theory 1.0507)
+N=12 p=0.020 | view 0 min K -0.07386, negative entries 260420 of 679936, mean 1.0171 (theory 1.0171) | view 1 min K -0.07386, negative entries 260420 of 679936, mean 1.0171 (theory 1.0171)
+N=12 p=0.050 | view 0 min K -0.02182, negative entries 133668 of 679936, mean 0.9206 (theory 0.9206) | view 1 min K -0.02182, negative entries 133668 of 679936, mean 0.9206 (theory 0.9206)
+
+Smallest gate-fault rate at which K becomes nonnegative (N=12 and smaller, readout 0.02)
+N=4: feasible from p = 0.0682
+N=6: feasible from p = 0.0684
+N=8: feasible from p = 0.0685
+N=10: feasible from p = 0.0685
+N=12: feasible from p = 0.0685

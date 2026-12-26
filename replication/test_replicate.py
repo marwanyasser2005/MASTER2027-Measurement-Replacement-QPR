@@ -1,4 +1,4 @@
-import numpy as np, sys; sys.path.insert(0,'../analysis')
+import os, sys, numpy as np; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'analysis'))
 from replicate import *; import m2_audit as A
 rng=np.random.default_rng(0); N=4; S=rng.normal(size=(3,16)); S/=np.linalg.norm(S,axis=1,keepdims=True); p=rng.uniform(0,6,6)
 for q in (0,1):

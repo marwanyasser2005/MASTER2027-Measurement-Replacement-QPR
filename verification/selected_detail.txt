@@ -1,0 +1,33 @@
+selected angle vectors 512 | disagreements between Proposition 2 and the numerical certificate at N=4: 0 | smallest residual of a nonpassing one: 0.051
+passing selected M2 circuits: {('XXZ', 8): np.int64(32), ('XXZ', 10): np.int64(40), ('XXZ', 12): np.int64(36), ('ISING', 8): np.int64(38), ('ISING', 10): np.int64(48), ('ISING', 12): np.int64(49)} total 243 of 384
+exactly zero angles: {('XXZ', 8): 12, ('XXZ', 10): 13, ('XXZ', 12): 15, ('ISING', 8): 20, ('ISING', 10): 25, ('ISING', 12): 42} total 127
+passing selected QRNN circuits (theta in pi Z): {('XXZ', 8): np.int64(5), ('XXZ', 10): np.int64(3), ('XXZ', 12): np.int64(4), ('ISING', 8): np.int64(2), ('ISING', 10): np.int64(7), ('ISING', 12): np.int64(16)} total 37
+pooled over the six settings, M2 minus XOR split: passing -0.0012 [-0.0028, +0.0004] n=243 | nonpassing -0.0154 [-0.0181, -0.0128] n=141
+
+Ising N=8, nonpassing selected circuits: angles / pi and noise differences
+1 [ 0.     0.125 -0.125  0.     0.   ] diff p=0 +0.044, p=.05 -0.151 | clean M2-FullZ +0.002
+6 [ 0.519  0.486 -0.683 -0.238 -0.163] diff p=0 +0.087, p=.05 +0.044 | clean M2-FullZ -0.022
+7 [-0.474  0.551  0.767  0.106  0.631] diff p=0 +0.163, p=.05 +0.124 | clean M2-FullZ -0.029
+10 [0.125 0.    0.    0.    0.   ] diff p=0 -0.011, p=.05 -0.119 | clean M2-FullZ -0.011
+13 [ 0.5 -0.5  0.   0.   0. ] diff p=0 +0.090, p=.05 +0.002 | clean M2-FullZ +0.003
+14 [ 0.468  0.667 -0.049 -0.951  0.204] diff p=0 +0.104, p=.05 +0.045 | clean M2-FullZ -0.039
+16 [-0.45   0.859  0.132  0.642 -0.173] diff p=0 +0.109, p=.05 +0.063 | clean M2-FullZ -0.022
+17 [ 0.535  0.417  0.121  0.904 -0.936] diff p=0 +0.180, p=.05 +0.123 | clean M2-FullZ -0.026
+19 [-0.125  0.     0.     0.     0.   ] diff p=0 +0.043, p=.05 -0.131 | clean M2-FullZ -0.042
+20 [ 0.493  0.21   0.346 -0.546  0.978] diff p=0 +0.132, p=.05 +0.075 | clean M2-FullZ -0.064
+22 [-0.5  0.5  0.   0.   0. ] diff p=0 +0.060, p=.05 -0.058 | clean M2-FullZ -0.006
+23 [-0.5   0.    0.    0.25  0.  ] diff p=0 +0.074, p=.05 +0.044 | clean M2-FullZ -0.039
+25 [-0.552  0.352  0.126 -0.919  0.845] diff p=0 +0.094, p=.05 +0.071 | clean M2-FullZ -0.006
+26 [ 0.32  -0.879  0.932  0.48  -0.023] diff p=0 +0.044, p=.05 +0.037 | clean M2-FullZ -0.033
+27 [ 0.   -0.25  0.    0.    0.  ] diff p=0 +0.116, p=.05 -0.052 | clean M2-FullZ -0.029
+28 [ 0.601  0.966 -0.487 -0.826 -0.052] diff p=0 +0.072, p=.05 +0.022 | clean M2-FullZ -0.078
+34 [-0.553 -0.77  -0.432 -1.    -0.064] diff p=0 +0.018, p=.05 -0.070 | clean M2-FullZ -0.034
+35 [ 0.   -0.25  0.    0.    0.  ] diff p=0 -0.034, p=.05 -0.096 | clean M2-FullZ -0.066
+38 [-0.503 -0.764  0.188  0.219  0.879] diff p=0 +0.116, p=.05 +0.090 | clean M2-FullZ -0.005
+41 [ 0.   -0.25  0.    0.25  0.  ] diff p=0 -0.017, p=.05 -0.158 | clean M2-FullZ -0.020
+42 [ 0.25 -0.25  0.    0.25  0.  ] diff p=0 +0.068, p=.05 +0.015 | clean M2-FullZ -0.066
+43 [-0.25  0.    0.    0.    0.  ] diff p=0 +0.077, p=.05 -0.000 | clean M2-FullZ -0.025
+44 [-0.405 -0.501 -0.863  0.91  -0.336] diff p=0 +0.065, p=.05 +0.034 | clean M2-FullZ -0.044
+50 [-0.565  0.032  0.825  0.372 -0.853] diff p=0 +0.115, p=.05 +0.090 | clean M2-FullZ -0.039
+53 [ 0.    -0.125  0.     0.     0.   ] diff p=0 +0.030, p=.05 -0.188 | clean M2-FullZ +0.041
+60 [-0.983  0.363 -0.959 -0.555  0.037] diff p=0 +0.088, p=.05 -0.082 | clean M2-FullZ -0.039
