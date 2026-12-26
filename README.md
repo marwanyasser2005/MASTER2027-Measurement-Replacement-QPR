@@ -55,3 +55,7 @@ The code behind Tables I, II and Fig. 2 of the version first submitted to the co
 The M2 and QRNN circuits come from the QNova team repository for AQH 2026 Track 2: https://github.com/marwanyasser2005/AQH-2026-Track2-64-Copy-QML
 
 Anthropic Claude wrote the scripts in this repository under the author's direction.
+
+## License
+
+MIT, see `LICENSE`. The license covers the code, the notes and the raw results in this repository. It does not cover the paper or the QNova team repository.
