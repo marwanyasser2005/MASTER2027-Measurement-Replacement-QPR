@@ -1,0 +1,17 @@
+== 1. M2: images of all Z_i equal the closed forms, term by term. 2. No cancellation. 3. All 243 zero patterns of (cos, sin)
+N= 4: closed forms exact | off-diagonal strings: first sum 34, second sum 28, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N= 6: closed forms exact | off-diagonal strings: first sum 51, second sum 42, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N= 8: closed forms exact | off-diagonal strings: first sum 68, second sum 56, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N=10: closed forms exact | off-diagonal strings: first sum 85, second sum 70, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N=12: closed forms exact | off-diagonal strings: first sum 102, second sum 84, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N=14: closed forms exact | off-diagonal strings: first sum 119, second sum 98, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+N=16: closed forms exact | off-diagonal strings: first sum 136, second sum 112, none merge | sums diagonal in 4 of 243 patterns, exactly families (a) and (b) | 0 s
+== 4. QRNN
+N= 4: images are single Z except on the last scanned qubit, whose block is exactly cos Z - sin X (8 strings)
+N= 6: images are single Z except on the last scanned qubit, whose block is exactly cos Z - sin X (32 strings)
+N= 8: images are single Z except on the last scanned qubit, whose block is exactly cos Z - sin X (128 strings)
+N=10: images are single Z except on the last scanned qubit, whose block is exactly cos Z - sin X (512 strings)
+N=12: images are single Z except on the last scanned qubit, whose block is exactly cos Z - sin X (2048 strings)
+== 5. The circuits above are the circuits of the study (replication/replicate.py), and direct test of the bin effects
+largest difference of outcome probabilities 7.8e-16 | 800 settings: largest off-diagonal effect entry inside the families 9.2e-16, smallest 0.05 rad outside 2.5e-02
+all checks passed, 3 s

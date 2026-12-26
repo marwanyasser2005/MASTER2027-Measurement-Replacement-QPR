@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,enumitem,xcolor}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[font=small,skip=5pt]{caption}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary Derivations for Propositions 2 and 3},pdfauthor={Marwan Yasser Hassan Abdelghaffar},pdfsubject={Supplement to Paper ID 7, MASTER 2027}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\img}[1]{#1^{\sharp}}
+\newcommand{\pz}{\pi\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cx}[2]{\mathrm{CX}_{#1\to#2}}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Derivations for Propositions 2 and 3}\\[6pt]
+Supplement to ``Measurement Replacement Beyond Zero Angles in Quantum Phase Recognition''\\
+Paper ID 7, MASTER 2027\\[4pt]
+Marwan Yasser Hassan Abdelghaffar\\
+Faculty of Science, Capital University, Cairo, Egypt\\[2pt]
+26 December 2026
+\end{center}
+
+\noindent This document gives complete proofs of Propositions 2 and 3 of the paper, states exactly what each one covers, and lists the programs that check them. The derivations and programs were written by Anthropic Claude under the direction of the author, who is responsible for the content. They have not been reviewed by an independent expert.
+
+\begin{table}[!ht]\centering\small
+\caption{Status and scope of every claim in this document}\label{t:scope}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{51mm}>{\raggedright\arraybackslash}p{19mm}X@{}}
+\toprule
+Claim & Status & Scope\\\midrule
+Proposition 2 for M2 (Theorem \ref{th:m2}) & proved & every even $N\ge4$, both views, all real angles\\
+Proposition 2 for QRNN (Theorem \ref{th:qr}) & proved & every even $N\ge4$, both views, all real angles\\
+Proposition 3 (Theorem \ref{th:noise}) & proved & ideal gates, independent readout flips of equal rate $0<r<1/2$, arbitrary input states, every even $N\ge4$, both views. Shared preparation flips are allowed\\
+A threshold in the gate-fault rate exists (Lemma \ref{l:mono}) & proved & zero-angle M2 only\\
+Threshold near 6.85\% & numerical & zero-angle M2, $r=0.02$, $N=4,6,8,10,12$\\
+$\theta_3$ does not change noisy outcomes (Lemma \ref{l:t3}) & proved & $\theta_1=\theta_2=\theta_4=\theta_5=0$, noise model of the paper\\
+QRNN or other M2 settings with gate faults & no claim & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Setting}
+\paragraph{Sites and views.} Let $N=2n$ with $n\ge2$, and label the qubits by sites $0,\dots,N-1$ modulo $N$. In view 0 the pairs are $(A_j,B_j)=(2j,2j+1)$ with $j$ modulo $n$. We call the $A_j$ first qubits and the $B_j$ second qubits. View 1 uses the pairs $(2j+1,2j+2)$.
+
+\paragraph{M2.} In view 0, $U=L_2L_1$ with
+\begin{align*}
+L_1&=\prod_j R_Z(\theta_3)_{B_j}\,\cx{A_j}{B_j}\,R_Y(\theta_2)_{B_j}\,R_Y(\theta_1)_{A_j},\\
+L_2&=\prod_j R_Z(\theta_6)_{B_j}\,R_X(\theta_5)_{A_{j+1}}\,\cx{A_{j+1}}{B_j}\,R_Y(\theta_4)_{B_j}.
+\end{align*}
+Gates are applied from right to left. In the second layer the pair is $(B_j,A_{j+1})$. Gates on different pairs of the same layer commute.
+
+\paragraph{QRNN.} In view 0, $U=W_{N-2}\cdots W_1W_0$ with $W_k=\cx{k+1}{k}\,\cx{k}{k+1}\,R_Y(\theta)_k$. View 1 is the same circuit with site $i$ replaced by $N-1-i$.
+
+\paragraph{Features.} An outcome $y$ is sorted into a bin $s$ by its six features. Two of them are the mean $Z$ of the first and of the second qubits,
+\[ g_A=\frac1n\sum_jZ_{A_j},\qquad g_B=\frac1n\sum_jZ_{B_j}. \]
+Only these two are used below. The bin effects are $E_s=U^\dagger\Pi_sU$.
+
+\paragraph{Images.} For an operator $O$ write $\img O=U^\dagger OU$. We compute images from the last gate back to the first one with these rules.
+\begin{table}[!ht]\centering\small
+\caption{Backward evolution $O\mapsto G^\dagger OG$ of single-qubit operators}\label{t:rules}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Gate $G$ & $Z$ & $X$ & $Y$\\\midrule
+$R_Y(\theta)$ & $\cos\theta\,Z-\sin\theta\,X$ & $\cos\theta\,X+\sin\theta\,Z$ & $Y$\\
+$R_X(\theta)$ & $\cos\theta\,Z+\sin\theta\,Y$ & $X$ & $\cos\theta\,Y-\sin\theta\,Z$\\
+$R_Z(\theta)$ & $Z$ & $\cos\theta\,X-\sin\theta\,Y$ & $\cos\theta\,Y+\sin\theta\,X$\\
+CX, control $c$ & $Z_c$ & $X_cX_t$ & $Y_cX_t$\\
+CX, target $t$ & $Z_cZ_t$ & $X_t$ & $Z_cY_t$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[one view is enough]\label{l:view}
+A relabeling of the sites turns view 1 into view 0 and keeps the roles of first and second qubits. It keeps the properties diagonal, monomial, and Pauli weight.
+\end{lemma}
+\begin{proof}
+For M2 replace $i$ by $i-1$. The first-layer pairs $(2j+1,2j+2)$ become $(2j,2j+1)$, and the second-layer pairs $(2j,2j+1)$ become $(2j-1,2j)$. For QRNN replace $i$ by $N-1-i$. The first qubits of view 1 are the odd sites and become even sites. The second qubits are the even sites and become odd sites. A relabeling only permutes the tensor factors.
+\end{proof}
+From here on we work in view 0. The gate $R_Z(\theta_6)$ is the last one on its qubit and commutes with $Z$, so it changes no image of a diagonal operator, and we drop it.
+
+\begin{lemma}[what has to be checked]\label{l:chain}
+(i) If every $E_s$ is diagonal, then $\img{g_A}$ and $\img{g_B}$ are diagonal. (ii) If $\img{Z_i}$ is diagonal for every site $i$, then $U$ is monomial and every $E_s$ is diagonal.
+\end{lemma}
+\begin{proof}
+(i) Each bin has one value of $g_A$, so $g_A=\sum_sg_A(s)\Pi_s$ and $\img{g_A}=\sum_sg_A(s)E_s$. The same holds for $g_B$. (ii) The projector on outcome $y$ is $\prod_i\frac12(1+(-1)^{y_i}Z_i)$. Its image is a product of diagonal operators and has rank one, so it is $|x\rangle\langle x|$ for some basis state $x$. Hence $U|x\rangle$ is $|y\rangle$ up to a phase, which means that $U$ is monomial. Each $E_s$ is a sum of such images.
+\end{proof}
+
+\section{Proposition 2 for M2}
+Write $c_k=\cos\theta_k$ and $s_k=\sin\theta_k$. On first qubits let $\zeta=c_1Z-s_1X$. On second qubits let $\zeta=c_2Z-s_2X$ and $\xi=c_2X+s_2Z$. A subscript names the site.
+
+\begin{lemma}[closed forms]\label{l:closed}
+For every $n\ge2$ and every $j$,
+\begin{align}
+\img{Z_{B_j}}&=c_4\,\zeta_{A_j}\zeta_{B_j}\zeta_{A_{j+1}}-s_4c_3\,\xi_{B_j}\zeta_{A_{j+1}}+s_4s_3\,\zeta_{A_j}Y_{B_j}\zeta_{A_{j+1}},\label{e:B}\\
+\img{Z_{A_{j+1}}}&=c_5\,\zeta_{A_{j+1}}+s_5\,Y_{A_{j+1}}R_{j+1},\qquad R_{j+1}=\xi_{B_{j+1}}V_j,\label{e:A}\\
+V_j&=c_4c_3\,\xi_{B_j}-c_4s_3\,\zeta_{A_j}Y_{B_j}+s_4\,\zeta_{A_j}\zeta_{B_j}.\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Of the second layer only the gates on the pair $(B_j,A_{j+1})$ act on the two operators. Of the first layer only the pairs $j$ and $j+1$ act afterwards. Table \ref{t:steps} follows the operators through these gates with the rules of Table \ref{t:rules}. The computation uses that $A_j$, $B_j$, $A_{j+1}$, $B_{j+1}$ are four different sites. This holds exactly when $n\ge2$, that is, for every even $N\ge4$ and in particular for $N=4$.
+\end{proof}
+\begin{table}[!ht]\centering\small
+\caption{Backward evolution of the two operators. Each row shows the result after the named gates}\label{t:steps}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{Start with $Z_{B_j}$}\\\midrule
+$R_X(\theta_5)_{A_{j+1}}$ and $\cx{A_{j+1}}{B_j}$ & $Z_{B_j}Z_{A_{j+1}}$\\
+$R_Y(\theta_4)_{B_j}$ & $(c_4Z_{B_j}-s_4X_{B_j})Z_{A_{j+1}}$\\
+$R_Z(\theta_3)_{B_j}$ & $(c_4Z_{B_j}-s_4c_3X_{B_j}+s_4s_3Y_{B_j})Z_{A_{j+1}}$\\
+$\cx{A_j}{B_j}$ and $\cx{A_{j+1}}{B_{j+1}}$ & $c_4Z_{A_j}Z_{B_j}Z_{A_{j+1}}-s_4c_3X_{B_j}Z_{A_{j+1}}+s_4s_3Z_{A_j}Y_{B_j}Z_{A_{j+1}}$\\
+$R_Y(\theta_1)$ and $R_Y(\theta_2)$ & equation \eqref{e:B}\\\midrule
+\multicolumn{2}{@{}l}{Start with $Z_{A_{j+1}}$}\\\midrule
+$R_X(\theta_5)_{A_{j+1}}$ & $c_5Z_{A_{j+1}}+s_5Y_{A_{j+1}}$\\
+$\cx{A_{j+1}}{B_j}$ & $c_5Z_{A_{j+1}}+s_5Y_{A_{j+1}}X_{B_j}$\\
+$R_Y(\theta_4)_{B_j}$ and $R_Z(\theta_3)_{B_j}$ & $c_5Z_{A_{j+1}}+s_5Y_{A_{j+1}}(c_4c_3X_{B_j}-c_4s_3Y_{B_j}+s_4Z_{B_j})$\\
+$\cx{A_j}{B_j}$ and $\cx{A_{j+1}}{B_{j+1}}$ & $c_5Z_{A_{j+1}}+s_5Y_{A_{j+1}}X_{B_{j+1}}(c_4c_3X_{B_j}-c_4s_3Z_{A_j}Y_{B_j}+s_4Z_{A_j}Z_{B_j})$\\
+$R_Y(\theta_1)$ and $R_Y(\theta_2)$ & equation \eqref{e:A}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{l:unit}
+$V_j^2=1$ and $R_{j+1}^2=1$.
+\end{lemma}
+\begin{proof}
+On one qubit, $\zeta$, $\xi$, and $Y$ square to one and anticommute in pairs. Therefore $\xi_{B_j}$, $\zeta_{A_j}Y_{B_j}$, and $\zeta_{A_j}\zeta_{B_j}$ also square to one and anticommute in pairs. The squares of their coefficients in $V_j$ add up to $c_4^2(c_3^2+s_3^2)+s_4^2=1$, so $V_j^2=1$. The factor $\xi_{B_{j+1}}$ acts on another site, commutes with $V_j$, and squares to one.
+\end{proof}
+
+\begin{lemma}[no cancellation]\label{l:cancel}
+Let $n\ge2$.
+(i) A Pauli string with $Y$ on site $A_k$ occurs in $\img{Z_{A_i}}$ only if $i=k$, and in $\img{Z_{A_k}}$ these strings form exactly the part $s_5Y_{A_k}R_k$.
+(ii) For $i\ne k$, $\img{Z_{B_i}}$ acts as the identity on site $B_k$.
+\end{lemma}
+\begin{proof}
+(i) By \eqref{e:A}, $\img{Z_{A_i}}$ acts on two first qubits. On $A_i$ it has $\zeta$ in the first term and $Y$ in the second. On $A_{i-1}$ it has $\zeta$ or the identity. The operator $\zeta$ contains only $Z$ and $X$. So $Y$ appears on a first qubit only at $A_i$, and only in the term with $s_5$. (ii) By \eqref{e:B}, $\img{Z_{B_i}}$ acts on $A_i$, $B_i$, and $A_{i+1}$, and $B_i$ is the only second qubit among them.
+\end{proof}
+\begin{remark}[the case $N=4$]
+For $n=2$ the images $\img{Z_{A_0}}$ and $\img{Z_{A_1}}$ act on the same four sites, because $A_{i-1}=A_{i+1}$. Their supports then give no protection against cancellation. Lemma \ref{l:cancel}(i) excludes it by the type of the Pauli operator. Every string of $\img{Z_{A_0}}$ with factor $s_5$ has $Y$ on $A_0$ and $I$, $X$, or $Z$ on $A_1$. For $\img{Z_{A_1}}$ the roles are exchanged. The images $\img{Z_{B_0}}$ and $\img{Z_{B_1}}$ share the sites $A_0$ and $A_1$, but the first acts on $B_0$ and not on $B_1$, and the second on $B_1$ and not on $B_0$. A symbolic expansion confirms that each pair contributes 17 off-diagonal strings to $n\img{g_A}$ and 14 to $n\img{g_B}$, and that none of them merge, for $N=4,6,\dots,16$ (Section \ref{s:verify}).
+\end{remark}
+
+\begin{theorem}[Proposition 2 for M2]\label{th:m2}
+Let $N\ge4$ be even. All bin effects of M2 are diagonal if and only if
+(a) $\theta_1,\theta_2,\theta_4,\theta_5\in\pz$, or
+(b) $\theta_2,\theta_4\in\pi/2+\pz$ and $\theta_1,\theta_3,\theta_5\in\pz$.
+In both cases $U$ is monomial.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} Let all $E_s$ be diagonal. By Lemma \ref{l:chain}(i), $\img{g_A}$ and $\img{g_B}$ are diagonal.
+
+\emph{Step 1, $s_5=0$.} By Lemma \ref{l:cancel}(i), the strings of $n\img{g_A}$ with $Y$ on $A_k$ add up to $s_5Y_{A_k}R_k$. They are off-diagonal, so this operator is zero. Its square is $s_5^2$ by Lemma \ref{l:unit}, because $Y_{A_k}$ commutes with $R_k$. Hence $s_5=0$ and $c_5=\pm1$.
+
+\emph{Step 2, $s_1=0$.} Now $n\img{g_A}=c_5\sum_j(c_1Z_{A_j}-s_1X_{A_j})$. The strings $X_{A_j}$ are different from each other, so $s_1=0$ and $c_1=\pm1$.
+
+\emph{Step 3.} With $s_1=0$ we have $\zeta_{A_j}=c_1Z_{A_j}$ and $c_1^2=1$. By \eqref{e:B}, the off-diagonal part of $n\img{g_B}$ is
+\[ \sum_j\Bigl(-c_4s_2\,Z_{A_j}X_{B_j}Z_{A_{j+1}}-c_1s_4c_3c_2\,X_{B_j}Z_{A_{j+1}}+s_4s_3\,Z_{A_j}Y_{B_j}Z_{A_{j+1}}\Bigr). \]
+For one $j$ the three strings are different, because $A_j\ne A_{j+1}$. For different $j$ they are different by Lemma \ref{l:cancel}(ii). Different Pauli strings are linearly independent, so
+\begin{equation}
+c_4s_2=0,\qquad s_4c_3c_2=0,\qquad s_4s_3=0.\label{e:three}
+\end{equation}
+
+\emph{Step 4.} If $s_4=0$, then $c_4=\pm1$ and \eqref{e:three} is equivalent to $s_2=0$. Together with $s_1=s_5=0$ this is (a), and $\theta_3$ is free. If $s_4\ne0$, then $s_3=0$, so $c_3=\pm1$, so $c_2=0$, so $s_2=\pm1$, so $c_4=0$. Together with $s_1=s_5=0$ this is (b).
+
+\emph{Sufficiency.} Insert (a) and (b) into \eqref{e:B} and \eqref{e:A}. In both cases $\img{Z_{A_{j+1}}}=c_5c_1Z_{A_{j+1}}$, and
+\begin{equation}
+\text{(a)}\;\;\img{Z_{B_j}}=c_4c_2\,Z_{A_j}Z_{B_j}Z_{A_{j+1}},\qquad
+\text{(b)}\;\;\img{Z_{B_j}}=-s_4c_3s_2c_1\,Z_{B_j}Z_{A_{j+1}}.\label{e:pass}
+\end{equation}
+All images of single $Z$ operators are diagonal, and Lemma \ref{l:chain}(ii) gives both claims.
+\end{proof}
+
+\section{Proposition 2 for QRNN}
+Let $c=\cos\theta$ and $s=\sin\theta$.
+\begin{lemma}[one step]\label{l:step}
+$W_k^\dagger Z_kW_k=Z_{k+1}$, $\;W_k^\dagger Z_{k+1}W_k=(cZ_k-sX_k)Z_{k+1}$, $\;W_k^\dagger X_{k+1}W_k=cX_k+sZ_k$.
+\end{lemma}
+\begin{proof}
+Apply first $\cx{k+1}{k}$, then $\cx{k}{k+1}$, then $R_Y(\theta)_k$. The operator $Z_k$ becomes $Z_kZ_{k+1}$, then $Z_k\cdot Z_kZ_{k+1}=Z_{k+1}$, and stays. The operator $Z_{k+1}$ stays, becomes $Z_kZ_{k+1}$, and then $(cZ_k-sX_k)Z_{k+1}$. The operator $X_{k+1}$ becomes $X_kX_{k+1}$, then $X_kX_{k+1}\cdot X_{k+1}=X_k$, and then $cX_k+sZ_k$.
+\end{proof}
+\begin{lemma}[images]\label{l:rec}
+For $i\le N-2$, $\img{Z_i}=Z_{i+1}$. For the last scanned site, $\img{Z_{N-1}}=P_{N-1}$, where $P_0=Z_0$, $Q_0=X_0$, and
+\[ P_k=(cP_{k-1}-sQ_{k-1})Z_k,\qquad Q_k=cQ_{k-1}+sP_{k-1}. \]
+\end{lemma}
+\begin{proof}
+The gates $W_k$ with $k>i$ do not act on site $i$. The gate $W_i$ turns $Z_i$ into $Z_{i+1}$, and the gates $W_k$ with $k<i$ do not act on site $i+1$. For the last site let $P_k$ and $Q_k$ be the images of $Z_k$ and $X_k$ under $W_{k-1}\cdots W_0$. Lemma \ref{l:step} for $W_{k-1}$ gives the recursion, since the gates before $W_{k-1}$ do not act on site $k$.
+\end{proof}
+\begin{lemma}[a nondiagonal block]\label{l:block}
+Let $N$ be even. If the sites $1,\dots,N-2$ are in state $|1\rangle$ and site $N-1$ is in state $|0\rangle$, then $P_{N-1}$ acts on site 0 as $cZ-sX$.
+\end{lemma}
+\begin{proof}
+By the recursion, $P_k$ and $Q_k$ are combinations of $Z_0$ and $X_0$ whose coefficients are diagonal on the sites $1,\dots,k$. On the given pattern $Z_k=-1$ for $1\le k\le N-2$, and one step is the linear map
+\[ \binom{P_k}{Q_k}=DR\binom{P_{k-1}}{Q_{k-1}},\qquad D=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad R=\begin{pmatrix}c&-s\\s&c\end{pmatrix}. \]
+Since $DRD=R^{-1}$, we have $(DR)^2=1$. The number $N-2$ of such steps is even, so $P_{N-2}=Z_0$ and $Q_{N-2}=X_0$ on this pattern. The last step has $Z_{N-1}=1$ and gives $P_{N-1}=cZ_0-sX_0$.
+\end{proof}
+\begin{theorem}[Proposition 2 for QRNN]\label{th:qr}
+Let $N\ge4$ be even. All bin effects of QRNN are diagonal if and only if $\theta\in\pz$. Then $U$ is monomial.
+\end{theorem}
+\begin{proof}
+The second qubits are the odd sites, and the last scanned site $N-1$ is one of them. By Lemma \ref{l:rec},
+\begin{equation}
+n\,\img{g_B}=\sum_{j=1}^{n-1}Z_{2j}+P_{N-1}.\label{e:qsum}
+\end{equation}
+If all $E_s$ are diagonal, then $\img{g_B}$ is diagonal by Lemma \ref{l:chain}(i), and so is $P_{N-1}$, because the other terms are diagonal. Lemma \ref{l:block} then gives $s=0$. Nothing can cancel here, since only one term of \eqref{e:qsum} is not a single $Z$. Conversely, let $s=0$. The recursion gives $P_k=cP_{k-1}Z_k$, so
+\begin{equation}
+P_{N-1}=c^{N-1}Z_0Z_1\cdots Z_{N-1}=c\,Z_0Z_1\cdots Z_{N-1},\label{e:qpass}
+\end{equation}
+where the last step uses $c=\pm1$ and that $N-1$ is odd. All images of single $Z$ operators are diagonal, and Lemma \ref{l:chain}(ii) applies.
+\end{proof}
+
+\section{Proposition 3}
+\subsection{Assumptions}\label{s:assume}
+\begin{enumerate}[label=(A\arabic*)]
+\item \emph{Ideal gates.} The gates of the circuit have no faults. Gate faults are treated in Section \ref{s:gate} and are outside the proposition.
+\item \emph{Readout.} After the circuit, all qubits are measured in the computational basis, and every outcome bit is flipped independently with the same probability $r$, where $0<r<1/2$. Let $\lambda=1-2r$, so $0<\lambda<1$.
+\item \emph{Reference.} The same input state is measured directly in the computational basis, with its own independent readout flips of the same rate $r$. One circuit copy is replaced by one reference copy.
+\item \emph{Preparation.} Optionally, each input qubit suffers an $X$ flip with probability $q<1/2$ before the circuit, and with the same probability before the reference. This is the shared preparation fault of the paper.
+\item \emph{Replacement.} One stochastic matrix $K(s|z)$, which does not depend on the state, must reproduce the law of the bins of one view for every input state.
+\end{enumerate}
+The words ``shared'' and ``equal'' refer to the rates. The random flips of circuit and reference are independent.
+
+\subsection{Noise as a linear map}
+Let $\RR$ be the map on diagonal operators that describes the readout flips, and let $\PP$ be the map on all operators that describes the preparation flips, both in backward evolution. The noisy effects are
+\[ \widetilde E_s=\PP\bigl(U^\dagger\RR(\Pi_s)U\bigr),\qquad \widetilde A_z=\PP\bigl(\RR(|z\rangle\langle z|)\bigr), \]
+and an exact replacement is a stochastic $K$ with $\widetilde E_s=\sum_zK(s|z)\widetilde A_z$ for all $s$.
+\begin{lemma}\label{l:maps}
+(i) $\RR$ multiplies a product of $w$ operators $Z$ on different sites by $\lambda^w$. It is invertible on diagonal operators.
+(ii) $\PP$ multiplies a Pauli string by $(1-2q)^m$, where $m$ is its number of factors $Y$ and $Z$. It is invertible.
+(iii) $K$ is an exact replacement with preparation flips if and only if it is one without them.
+\end{lemma}
+\begin{proof}
+(i) One flip with probability $r$ turns $Z$ into $(1-r)Z-rZ=\lambda Z$, and flips on different sites are independent. The products of $Z$ operators are a basis of the diagonal operators, and $\lambda\ne0$. (ii) An $X$ flip changes the sign of $Y$ and $Z$ and keeps $X$ and $I$. All factors are nonzero because $q\ne1/2$. (iii) Apply $\PP^{-1}$ to both sides of the condition.
+\end{proof}
+Part (iii) holds for every circuit setting, passing or not. We therefore drop $\PP$.
+
+\begin{lemma}[test function]\label{l:test}
+Let $K$ be an exact replacement and let $g$ be $g_A$ or $g_B$. Put $h(z)=\sum_sg(s)K(s|z)$ and $\hat h=\sum_zh(z)|z\rangle\langle z|$. Then $|h(z)|\le1$ for all $z$, and
+\begin{equation}
+\lambda\,\img g=\RR(\hat h).\label{e:test}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $z$ the numbers $K(s|z)$ are probabilities, and $g$ is a mean of values $\pm1$. So $h(z)$ is an average of numbers in $[-1,1]$. Multiply the condition for $K$ by $g(s)$ and sum over $s$. The left side is $U^\dagger\RR(g)U=\lambda\,\img g$ by Lemma \ref{l:maps}(i), because $g$ is a mean of single $Z$ operators. The right side is $\sum_zh(z)\RR(|z\rangle\langle z|)=\RR(\hat h)$.
+\end{proof}
+
+\subsection{The proof}
+\begin{theorem}[Proposition 3]\label{th:noise}
+Let $N\ge4$ be even and let (A1) to (A5) hold. Then no setting of M2 or QRNN has an exact replacement.
+\end{theorem}
+\begin{proof}
+Suppose that $K$ is an exact replacement.
+
+\emph{Case 1, the setting does not satisfy Proposition 2.} The proofs of Theorems \ref{th:m2} and \ref{th:qr} show that $\img{g_A}$ or $\img{g_B}$ is not diagonal. The right side of \eqref{e:test} is diagonal, and $\lambda\ne0$. This is a contradiction.
+
+\emph{Case 2, M2 in (a) or (b).} By \eqref{e:pass}, $\img{g_B}=\sigma M$ with a sign $\sigma$ that is the same for all pairs, and
+\[ \text{(a)}\;\;M=\frac1n\sum_jZ_{A_j}Z_{B_j}Z_{A_{j+1}},\;\;w=3,\qquad \text{(b)}\;\;M=\frac1n\sum_jZ_{B_j}Z_{A_{j+1}},\;\;w=2. \]
+For $n\ge2$ the sites in each product are different, so every product has weight exactly $w$, and $\RR(M)=\lambda^wM$. Equation \eqref{e:test} reads $\RR(\hat h)=\lambda\sigma M=\RR(\lambda^{1-w}\sigma M)$. Since $\RR$ is invertible,
+\[ \hat h=\sigma\,\lambda^{1-w}M. \]
+Take the outcome $z^\ast=0\cdots0$. Every $Z$ has the value $+1$, so $M=1$ and $|h(z^\ast)|=\lambda^{1-w}>1$. This contradicts Lemma \ref{l:test}.
+
+\emph{Case 3, QRNN with $\theta\in\pz$.} By \eqref{e:qsum} and \eqref{e:qpass}, with $c=\pm1$,
+\[ \img{g_B}=\frac1n\Bigl(\sum_{j=1}^{n-1}Z_{2j}+c\,Z_0Z_1\cdots Z_{N-1}\Bigr). \]
+The first $n-1$ terms have weight 1 and the last one has weight $N$, so they need different corrections. Inverting $\RR$ term by term in \eqref{e:test} gives
+\[ \hat h=\frac1n\Bigl(\sum_{j=1}^{n-1}Z_{2j}+c\,\lambda^{1-N}Z_0Z_1\cdots Z_{N-1}\Bigr). \]
+Take the outcome $z^\ast$ whose bits are all 0, except that the bit of site 0 is 1 if $c=-1$. Site 0 does not occur in the first sum, whose terms therefore all have the value $+1$. The product of all $Z$ values is $c$, and $c\cdot c=1$. Hence
+\begin{equation}
+h(z^\ast)=\frac1n\bigl(n-1+\lambda^{1-N}\bigr)=1+\frac2N\bigl(\lambda^{1-N}-1\bigr)>1,\label{e:qh}
+\end{equation}
+which again contradicts Lemma \ref{l:test}.
+\end{proof}
+
+\begin{table}[!ht]\centering\small
+\caption{Value of $|h(z^\ast)|$ that an exact replacement would need. A stochastic $K$ cannot exceed 1}\label{t:h}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$r$ & M2 (a), $\lambda^{-2}$ & M2 (b), $\lambda^{-1}$ & QRNN, $N=4$ & QRNN, $N=8$ & QRNN, $N=12$\\\midrule
+0.005 & 1.0203 & 1.0101 & 1.0153 & 1.0182 & 1.0195\\
+0.01 & 1.0412 & 1.0204 & 1.0312 & 1.0380 & 1.0415\\
+0.02 & 1.0851 & 1.0417 & 1.0651 & 1.0827 & 1.0945\\
+0.05 & 1.2346 & 1.1111 & 1.1859 & 1.2727 & 1.3644\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the proposition does not say}
+\begin{itemize}
+\item It excludes \emph{exact} replacement only. It gives no lower bound on the error of an approximate one, and close scores remain possible.
+\item It needs $0<r<1/2$. At $r=0$ the passing settings are replaceable. At $r=1/2$ every outcome is uniformly random, and every setting is replaceable.
+\item It needs equal rates. If the reference has another rate $r'$ and $\lambda'=1-2r'$, the same computation gives $|h(z^\ast)|=\lambda/\lambda'^{\,w}$ for M2. This exceeds 1 only if $\lambda>\lambda'^{\,w}$, so a reference with better readout can escape the argument.
+\item It treats one view and one copy at a time.
+\end{itemize}
+
+\section{Gate faults and the threshold near 6.85\%}\label{s:gate}
+\subsection{Fault model}
+As in the paper, each CNOT is followed with probability $p$ by one of the 15 nonidentity two-qubit Pauli operators on its pair, chosen uniformly. The reference has no gates and therefore no gate faults.
+\begin{lemma}\label{l:f}
+In backward evolution such a fault multiplies every Pauli string that acts on the pair by $f=1-\frac{16}{15}p$ and leaves all other strings unchanged.
+\end{lemma}
+\begin{proof}
+A nonidentity two-qubit Pauli string commutes with 7 of the 15 fault operators, itself included, and anticommutes with 8. The factor is $1-p+\frac p{15}(7-8)$.
+\end{proof}
+
+\subsection{Why the contradiction disappears}
+For zero-angle M2, $Z_{B_j}$ meets three CNOTs on its way back, one of the second layer and one on each of the pairs $j$ and $j+1$ of the first layer. Its noisy image is $\lambda f^3Z_{A_j}Z_{B_j}Z_{A_{j+1}}$. The computation of Case 2 then gives
+\[ |h(z^\ast)|=\frac{f^3}{\lambda^2}. \]
+At $p=0$ this is larger than 1, which is Proposition 3. It falls as $p$ grows, because gate faults weaken the signal of the circuit but not the signal of the reference. For $p\le15/16$, where $f\ge0$, it stays above 1 exactly for
+\begin{equation}
+p<p_0=\tfrac{15}{16}\bigl(1-\lambda^{2/3}\bigr),\label{e:p0}
+\end{equation}
+which is 2.52\% at $r=0.02$. For $p\ge p_0$ this single test no longer excludes a replacement, and all entries of the only candidate $K$ have to be checked.
+
+\begin{lemma}[threshold]\label{l:mono}
+Consider zero-angle M2 with gate faults of rate $p\le15/16$ and (A2) to (A5). If an exact replacement exists at $p$, then one exists at every $p'$ with $p\le p'\le15/16$. So there is a threshold $p^\ast(N,r)$ with $p_0\le p^\ast\le15/16$ such that an exact replacement exists if and only if $p\ge p^\ast$.
+\end{lemma}
+\begin{proof}
+At zero angles the image of a diagonal operator is diagonal, also with faults, so only basis inputs $x$ matter. The outcome before readout is $y=Lx\oplus e$, where $L$ is the invertible linear map of the CNOTs over bits and $e$ collects the bit flips of the faults, moved to the end of the circuit. The law of $e$ does not depend on $x$. For $p=15/16$ nothing is left to show. Let $p<15/16$ and define $d\ge0$ by $f(p)f(d)=f(p')$. By Lemma \ref{l:f}, faults of rate $p$ followed by independent faults of rate $d$ at the same places act like faults of rate $p'$. So the outcome at $p'$ has the law of $Lx\oplus e_d\oplus e=L(x\oplus L^{-1}e_d)\oplus e$. This is the circuit at rate $p$ with additional random input flips $L^{-1}e_d$ that do not depend on $x$. Let $K$ be a replacement at $p$. Draw $e_d$, add $L^{-1}e_d$ to the reference outcome $z$, and then apply $K$. Since $z$ is $x$ plus independent readout flips, this reproduces the circuit at $p'$. The set of feasible rates is closed, because $K$ depends continuously on $p$. At $p=15/16$ we have $f=0$, all outcomes are uniform, and a replacement exists. The bound $p^\ast\ge p_0$ follows from \eqref{e:p0}.
+\end{proof}
+
+\begin{table}[!ht]\centering\small
+\caption{Zero-angle M2 at $r=0.02$. Left: numerical threshold. Right: smallest entry of the only candidate $K$ at $N=12$}\label{t:thr}
+\begin{tabular}[t]{@{}lc@{}}
+\toprule
+$N$ & $p^\ast$\\\midrule
+4 & 6.82\%\\ 6 & 6.84\%\\ 8 & 6.85\%\\ 10 & 6.85\%\\ 12 & 6.85\%\\
+\bottomrule
+\end{tabular}\hspace{18mm}
+\begin{tabular}[t]{@{}lc@{}}
+\toprule
+$p$ & $\min K$\\\midrule
+0 & $-0.1228$\\ 0.5\% & $-0.1093$\\ 1\% & $-0.0967$\\ 2\% & $-0.0739$\\ 5\% & $-0.0218$\\ 6.8\% & $-0.0002$\\ 6.9\% & nonnegative\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why this does not contradict Proposition 3}
+Proposition 3 is a statement about $p=0$, by assumption (A1). The nonnegative $K$ appears at $p\ge6.85\%$, which is a different situation. The two results fit together. At $p=0$ the circuit forms its products of $Z$ values before the readout, so a readout flip hits only one bit. The reference forms them after the readout, where flips hit all two or three bits of a product. No classical map can undo this disadvantage. With gate faults the circuit loses signal at every CNOT and the reference does not. Once the circuit has lost enough, a classical map of the reference can imitate it. The return of a nonnegative $K$ therefore means that the circuit has become noisy enough to be imitated. It does not mean that ideal behavior is restored.
+
+All fault rates of the paper, up to 5\%, lie below the threshold. For $p\le2\%$ this follows from \eqref{e:p0} for every even $N\ge4$. For $p=5\%$ it is a numerical result for the sizes in Table \ref{t:thr}. The threshold values are numerical, hold for zero-angle M2 at $r=0.02$, and are not extrapolated to other sizes, rates, or angles.
+
+\section{The 32 selected circuits with noise at \texorpdfstring{$N=12$}{N=12}}
+\subsection{Classes}
+The noisy simulation of selected M2 circuits at $N=12$ covers the grids 0 to 15 of both models. By the stored angles, 23 of the 32 circuits satisfy Proposition 2. They are not all the same, as Table \ref{t:cls} shows.
+
+\begin{table}[!ht]\centering\small
+\caption{Classes of the 32 circuits, and mean difference to Full Z at 16 copies (XXZ / Ising). The differences are descriptive}\label{t:cls}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Class & Circuits & XXZ & Ising & $p=0$ & $p=0.05$\\\midrule
+All angles zero & 14 & 2 & 12 & $-0.050$ / $-0.030$ & $-0.152$ / $-0.277$\\
+Passing, only $\theta_3$ nonzero & 9 & 7 & 2 & $-0.023$ / $-0.003$ & $-0.155$ / $-0.281$\\
+Not passing & 9 & 7 & 2 & $+0.014$ / $+0.017$ & $-0.088$ / $-0.087$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the nine circuits of the second class, $\theta_3$ is $\pi/8$ once, $\pi/2$ once, and $\pm\pi/4$ seven times. In the whole study 243 of 384 selected circuits pass. Of these, 127 have zero angles, and in the other 116 only $\theta_3$ is nonzero. No selected circuit belongs to family (b).
+
+\subsection{What can be said about their noisy behavior}
+Equal ideal feature laws do not imply equal noisy laws. Zero-angle M2 and direct readout followed by the XOR map are an example. Their ideal laws agree, but with 2\% readout flips in both, their feature laws differ by a total variation of 0.038 at $N=4$ and 0.056 at $N=6$ for the worst basis input. The noisy behavior of the nine circuits therefore needs its own argument.
+\begin{lemma}\label{l:t3}
+Let $\theta_1=\theta_2=\theta_4=\theta_5=0$ and let $\theta_3$ be arbitrary. With the noise of the paper (preparation flips, Pauli faults after every CNOT, readout flips, all rates arbitrary), every noisy outcome effect equals the one at $\theta_3=0$.
+\end{lemma}
+\begin{proof}
+Go back from the outcome. Readout flips, Pauli faults, and CNOTs map products of $Z$ operators to multiples of products of $Z$ operators. So the operator that reaches $R_Z(\theta_3)$ is diagonal. It commutes with $R_Z(\theta_3)$, and $\theta_3$ drops out.
+\end{proof}
+The lemma uses the noise model, namely that all noise between $R_Z(\theta_3)$ and the outcome consists of Pauli faults and bit flips. It does not follow from Proposition 2. It also says nothing about the nine circuits that do not pass.
+
+\subsection{Consequences for the paper}
+\begin{itemize}
+\item For a given input state, 23 of the 32 circuits have the same noisy outcome law. So this subset carries little information about circuits with other angles, of which it contains nine.
+\item Their \emph{scores} are not the same. Each circuit has its own trained head, its own regularization, and its own random samples. The control in this comparison is Full Z, while the zero-angle study uses direct XOR.
+\item The classes should not be compared with each other. They are small, and the mix of models differs strongly between them.
+\end{itemize}
+\section{Verification procedures}\label{s:verify}
+Three programs accompany this document. They belong in the folder \texttt{verification/} of the repository
+\begin{center}\small\url{https://github.com/marwanyasser2005/MASTER2027-Measurement-Replacement-QPR}\end{center}
+and need the packages in its \texttt{requirements.txt}. From the root of the repository run
+\begin{verbatim}
+python verification/proposition_2.py .
+python verification/proposition_3.py .
+python verification/selected_noisy_circuits.py .
+\end{verbatim}
+Every program stops with an error if a check fails.
+\begin{table}[!ht]\centering\small
+\caption{What the programs check. Exact means integer or rational arithmetic without a tolerance}\label{t:ver}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}X>{\raggedright\arraybackslash}p{29mm}@{}}
+\toprule
+Program, time & Check & Type and size\\\midrule
+\texttt{proposition\_2.py}, 3 s & Images of all $Z_i$ under the full M2 circuit equal Lemma \ref{l:closed}, term by term & exact, $N=4$ to 16, both views\\
+ & Lemma \ref{l:cancel}. No strings merge, and every off-diagonal coefficient is a single product of $c_k$ and $s_k$ & exact, $N=4$ to 16\\
+ & All 243 patterns of vanishing $c_k$ or $s_k$. The two sums are diagonal exactly in (a) and (b). For each size this alone proves necessity & exact, $N=4$ to 16\\
+ & Lemmas \ref{l:rec} and \ref{l:block} for QRNN & exact, $N=4$ to 12\\
+ & The circuits are those of the study code. Bin effects computed directly inside and 0.05 rad outside the families & floating point, 800 settings, $N=4,6$\\\midrule
+\texttt{proposition\_3.py}, 6 s & Lemma \ref{l:maps} & exact and floating point, $N=4,6$\\
+ & $K=QA^{-1}$ computed directly. $h(z^\ast)$ equals Table \ref{t:h}, and $\min K<0$ & floating point, $N=4,6,8$, $r$ from 0.005 to 0.45\\
+ & Case 1 for random and nearly passing settings & floating point, $N=4,6$\\
+ & Lemmas \ref{l:f} and \ref{l:mono}, Table \ref{t:thr} & floating point, $N=4$ to 12\\\midrule
+\texttt{selected\_noisy\_ circuits.py}, 16 s & Classes of Table \ref{t:cls} from the raw files & exact\\
+ & Lemma \ref{l:t3} for the nine values of $\theta_3$, with $p=0$ and 0.05 & all effects, $N=4,6$, error below $10^{-15}$\\
+ & The simulator of the study with equal random numbers, $\theta_3$ as selected or zero & $N=12$, 3200 of 3200 outcomes equal\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The proofs do not depend on these programs. The programs guard against mistakes in signs, orders of gates, and conventions, and they confirm that the circuits in the proofs are the circuits that produced the results of the paper.
+\end{document}

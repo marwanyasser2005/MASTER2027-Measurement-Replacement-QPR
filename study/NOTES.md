@@ -48,6 +48,11 @@ GitHub's server log of pushes to `main` (26 December 2026, UTC):
 - Proposition 2 rests on a proof. `verification/verify_exact_passes.py` lists the symbolic Pauli coefficients it uses, and `verification/verify_grid_exact.py` checks the grid of multiples of pi/4 at N = 4 in exact arithmetic, without a tolerance.
 - The random-angle values in `analysis/m2_scan.py` are the half-sum of Eq. (3) before it is clipped at one. The median, 4.2, is stable. The minimum depends on the sample (0.49 to 1.28 in ten new samples of 4,000), so the paper does not quote it.
 
-## 6. Environment
+## 6. Scope of Proposition 3 and the 32 noisy circuits at N = 12
+
+- Proposition 3 assumes ideal gates and equal readout flip rates in circuit and reference. With gate faults, exact replacement of zero-angle M2 becomes possible again from a rate of about 6.85% (r = 0.02, N = 4 to 12), because faults weaken the circuit and not the reference. All fault rates of the study are below this. `supplement/supplement.pdf`, Section 5, gives the argument.
+- Of the 32 selected circuits with a noisy simulation at N = 12, 14 have zero angles, 9 differ from them only in theta3, and 9 do not pass Proposition 2. That theta3 does not change noisy outcomes follows from the noise model (supplement, Section 6), not from equality of the ideal laws.
+
+## 7. Environment
 
 Python 3.13.18 on x86-64 Linux with the versions in `requirements.txt`. `replicate.py` sets the linear-algebra libraries to one thread. Repeats were byte-identical in this environment. Another processor or library build can change the last digits of a ground state, and through them single sampled outcomes.

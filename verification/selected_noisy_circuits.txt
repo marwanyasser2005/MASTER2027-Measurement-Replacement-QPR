@@ -1,0 +1,22 @@
+== 1. Classes
+all 384 selected M2 circuits: {'not passing': 141, 'passing, only theta3 nonzero': 116, 'zero angles': 127}
+noisy N = 12 circuits, zero angles: 14 (XXZ 2, Ising 12)
+noisy N = 12 circuits, passing, only theta3 nonzero: 9 (XXZ 7, Ising 2)
+noisy N = 12 circuits, not passing: 9 (XXZ 7, Ising 2)
+theta3 / pi of the nine: {'XXZ 2': 0.25, 'XXZ 4': 0.25, 'XXZ 6': -0.25, 'XXZ 9': 0.25, 'XXZ 10': 0.5, 'XXZ 11': 0.125, 'XXZ 13': 0.25, 'ISING 0': 0.25, 'ISING 15': 0.25}
+== 2. Exact noisy effects: theta1 = theta2 = theta4 = theta5 = 0 and theta3 arbitrary against zero angles (same faults, readout and preparation flips)
+N=4: largest difference over all 16 effects, both views, p = 0 and 0.05: 1.2e-16 | a random setting for comparison: 0.683
+N=6: largest difference over all 64 effects, both views, p = 0 and 0.05: 3.4e-16 | a random setting for comparison: 0.655
+== 3. The simulator of the study at N = 12: same random numbers, theta3 as selected or zero
+identical outcomes: 3200 of 3200 noisy copies
+== 4. Ideal equivalence alone is not enough: zero-angle M2 and its ideal classical replacement (direct Z, then the XOR map)
+N=4: total variation of the feature laws, worst basis input: ideal 0.0e+00, with 2% readout flips in both 0.038
+N=6: total variation of the feature laws, worst basis input: ideal 0.0e+00, with 2% readout flips in both 0.056
+== 5. Scores by class, selected M2 minus Full Z at 16 copies (descriptive, groups too small and too unbalanced to compare)
+zero angles                   XXZ   n= 2  p=0 -0.050  p=0.05 -0.152
+zero angles                   ISING n=12  p=0 -0.030  p=0.05 -0.277
+passing, only theta3 nonzero  XXZ   n= 7  p=0 -0.023  p=0.05 -0.155
+passing, only theta3 nonzero  ISING n= 2  p=0 -0.003  p=0.05 -0.281
+not passing                   XXZ   n= 7  p=0 +0.014  p=0.05 -0.088
+not passing                   ISING n= 2  p=0 +0.017  p=0.05 -0.087
+done, 19 s

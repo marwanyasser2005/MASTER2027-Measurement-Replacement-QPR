@@ -14,6 +14,7 @@ Code, raw results and audit scripts for the MASTER 2027 paper (Paper ID 7) by Ma
 | `study/make_tables.py`, `study/figure2.py` | Tables I and II as LaTeX rows, and Fig. 2 as printed | Tables I, II, Fig. 2 |
 | `replication/replicate.py` | Benchmark functions used by the study, and the exploratory runs with 24 grids | Section III |
 | `analysis/` | Certificate of Proposition 1 on M2, angle scan, continuous searches, noisy test of Eq. (5) | Section II |
+| `supplement/` | Complete proofs of Propositions 2 and 3, their exact scope, and how to check them | Section II, Section V |
 | `verification/` | Independent checks of the protocol, the statistics, the propositions and the noise model, with their output | all |
 
 ## Results in short
@@ -33,6 +34,8 @@ python study/test_study.py               # noise simulator against exact density
 python study/analyze.py                  # statistics from study/raw/. Rewrites summary.json and fig2_results.*
 python study/make_tables.py              # rows of Tables I and II
 python study/figure2.py                  # Fig. 2, written to study/fig2_camera_ready.*
+python verification/proposition_2.py .   # Proposition 2 in exact arithmetic, N = 4 to 16, a few seconds
+python verification/proposition_3.py .   # Proposition 3, its assumptions, and the gate-fault threshold
 bash verification/run_all.sh 4           # every check, about 6 minutes on four cores
 ```
 
