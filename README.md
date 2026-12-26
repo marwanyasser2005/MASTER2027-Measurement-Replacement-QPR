@@ -14,7 +14,7 @@ Code, raw results and audit scripts for the MASTER 2027 paper (Paper ID 7) by Ma
 | `study/make_tables.py`, `study/figure2.py` | Tables I and II as LaTeX rows, and Fig. 2 as printed | Tables I, II, Fig. 2 |
 | `replication/replicate.py` | Benchmark functions used by the study, and the exploratory runs with 24 grids | Section III |
 | `analysis/` | Certificate of Proposition 1 on M2, angle scan, continuous searches, noisy test of Eq. (5) | Section II |
-| `supplement/` | Complete proofs of Propositions 2 and 3, their exact scope, and how to check them | Section II, Section V |
+| `supplement/` | Complete proofs of Propositions 2 and 3, their exact scope, and how to check them | Sections II, IV and V |
 | `verification/` | Independent checks of the protocol, the statistics, the propositions and the noise model, with their output | all |
 
 ## Results in short

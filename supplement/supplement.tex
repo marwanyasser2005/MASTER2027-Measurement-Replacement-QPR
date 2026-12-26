@@ -44,8 +44,8 @@ Claim & Status & Scope\\\midrule
 Proposition 2 for M2 (Theorem \ref{th:m2}) & proved & every even $N\ge4$, both views, all real angles\\
 Proposition 2 for QRNN (Theorem \ref{th:qr}) & proved & every even $N\ge4$, both views, all real angles\\
 Proposition 3 (Theorem \ref{th:noise}) & proved & ideal gates, independent readout flips of equal rate $0<r<1/2$, arbitrary input states, every even $N\ge4$, both views. Shared preparation flips are allowed\\
-A threshold in the gate-fault rate exists (Lemma \ref{l:mono}) & proved & zero-angle M2 only\\
-Threshold near 6.85\% & numerical & zero-angle M2, $r=0.02$, $N=4,6,8,10,12$\\
+A threshold in the gate-fault rate exists (Lemma \ref{l:mono}) & proved & zero-angle M2 only, fault rates $p\le15/16$\\
+Threshold values, near 6.85\% (Table \ref{t:thr}) & numerical & zero-angle M2, $r=0.02$, $N=4,6,8,10,12$\\
 $\theta_3$ does not change noisy outcomes (Lemma \ref{l:t3}) & proved & $\theta_1=\theta_2=\theta_4=\theta_5=0$, noise model of the paper\\
 QRNN or other M2 settings with gate faults & no claim & \\
 \bottomrule
@@ -328,23 +328,23 @@ At zero angles the image of a diagonal operator is diagonal, also with faults, s
 \end{proof}
 
 \begin{table}[!ht]\centering\small
-\caption{Zero-angle M2 at $r=0.02$. Left: numerical threshold. Right: smallest entry of the only candidate $K$ at $N=12$}\label{t:thr}
+\caption{Zero-angle M2 at $r=0.02$. Left: numerical threshold, rounded to four decimals. Right: smallest entry of the only candidate $K$ at $N=12$}\label{t:thr}
 \begin{tabular}[t]{@{}lc@{}}
 \toprule
 $N$ & $p^\ast$\\\midrule
-4 & 6.82\%\\ 6 & 6.84\%\\ 8 & 6.85\%\\ 10 & 6.85\%\\ 12 & 6.85\%\\
+4 & 6.8178\%\\ 6 & 6.8352\%\\ 8 & 6.8503\%\\ 10 & 6.8508\%\\ 12 & 6.8514\%\\
 \bottomrule
 \end{tabular}\hspace{18mm}
 \begin{tabular}[t]{@{}lc@{}}
 \toprule
 $p$ & $\min K$\\\midrule
-0 & $-0.1228$\\ 0.5\% & $-0.1093$\\ 1\% & $-0.0967$\\ 2\% & $-0.0739$\\ 5\% & $-0.0218$\\ 6.8\% & $-0.0002$\\ 6.9\% & nonnegative\\
+0 & $-0.1228$\\ 0.5\% & $-0.1093$\\ 1\% & $-0.0967$\\ 2\% & $-0.0739$\\ 5\% & $-0.0218$\\ 6.8\% & $-0.0002$\\ 6.85\% & $-6.7\times10^{-10}$\\ 6.9\% & nonnegative\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Why this does not contradict Proposition 3}
-Proposition 3 is a statement about $p=0$, by assumption (A1). The nonnegative $K$ appears at $p\ge6.85\%$, which is a different situation. The two results fit together. At $p=0$ the circuit forms its products of $Z$ values before the readout, so a readout flip hits only one bit. The reference forms them after the readout, where flips hit all two or three bits of a product. No classical map can undo this disadvantage. With gate faults the circuit loses signal at every CNOT and the reference does not. Once the circuit has lost enough, a classical map of the reference can imitate it. The return of a nonnegative $K$ therefore means that the circuit has become noisy enough to be imitated. It does not mean that ideal behavior is restored.
+Proposition 3 is a statement about $p=0$, by assumption (A1). A nonnegative $K$ exists for $p^\ast\le p\le15/16$, which is a different situation. At $N=12$ the numerical threshold is $p^\ast\approx6.8514\%$. The figure 6.85\% is only a rounded value. At exactly $p=6.85\%$ the smallest entry of $K$ is still about $-6.7\times10^{-10}$, so no exact replacement exists there. The two results fit together. At $p=0$ the circuit forms its products of $Z$ values before the readout, so a readout flip hits only one bit. The reference forms them after the readout, where flips hit all two or three bits of a product. No classical map can undo this disadvantage. With gate faults the circuit loses signal at every CNOT and the reference does not. Once the circuit has lost enough, a classical map of the reference can imitate it. The return of a nonnegative $K$ therefore means that the circuit has become noisy enough to be imitated. It does not mean that ideal behavior is restored.
 
 All fault rates of the paper, up to 5\%, lie below the threshold. For $p\le2\%$ this follows from \eqref{e:p0} for every even $N\ge4$. For $p=5\%$ it is a numerical result for the sizes in Table \ref{t:thr}. The threshold values are numerical, hold for zero-angle M2 at $r=0.02$, and are not extrapolated to other sizes, rates, or angles.
 
@@ -364,7 +364,7 @@ Not passing & 9 & 7 & 2 & $+0.014$ / $+0.017$ & $-0.088$ / $-0.087$\\
 \end{tabular}
 \end{table}
 
-In the nine circuits of the second class, $\theta_3$ is $\pi/8$ once, $\pi/2$ once, and $\pm\pi/4$ seven times. In the whole study 243 of 384 selected circuits pass. Of these, 127 have zero angles, and in the other 116 only $\theta_3$ is nonzero. No selected circuit belongs to family (b).
+In the nine circuits of the second class, $\theta_3$ is $\pi/8$ once, $\pi/2$ once, and $\pm\pi/4$ seven times. In the whole study 243 of 384 selected circuits pass. Of these, 127 have zero angles, and in the other 116 only $\theta_3$ is nonzero. By Lemma \ref{l:t3} below, these 116 circuits have the same outcome law as at zero angles, also with the noise of the paper. No selected circuit belongs to family (b). Theorem \ref{th:m2} proves that this family exists, but the angle search never returned it.
 
 \subsection{What can be said about their noisy behavior}
 Equal ideal feature laws do not imply equal noisy laws. Zero-angle M2 and direct readout followed by the XOR map are an example. Their ideal laws agree, but with 2\% readout flips in both, their feature laws differ by a total variation of 0.038 at $N=4$ and 0.056 at $N=6$ for the worst basis input. The noisy behavior of the nine circuits therefore needs its own argument.

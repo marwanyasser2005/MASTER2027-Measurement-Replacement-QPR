@@ -50,7 +50,8 @@ GitHub's server log of pushes to `main` (26 December 2026, UTC):
 
 ## 6. Scope of Proposition 3 and the 32 noisy circuits at N = 12
 
-- Proposition 3 assumes ideal gates and equal readout flip rates in circuit and reference. With gate faults, exact replacement of zero-angle M2 becomes possible again from a rate of about 6.85% (r = 0.02, N = 4 to 12), because faults weaken the circuit and not the reference. All fault rates of the study are below this. `supplement/supplement.pdf`, Section 5, gives the argument.
+- Proposition 3 assumes ideal gates and equal readout flip rates in circuit and reference. With gate faults, exact replacement of zero-angle M2 becomes possible again from a numerical threshold near 6.85% up to p = 15/16 (r = 0.02, N = 4 to 12), because faults weaken the circuit and not the reference. The value 6.85% is rounded. At N = 12 the threshold is 6.8514%, and at exactly p = 0.0685 the smallest entry of K is still about -6.7e-10. All fault rates of the study are below the threshold. `supplement/supplement.pdf`, Section 5, gives the argument.
+- Of the 384 selected M2 circuits, 243 pass Proposition 2: 127 have zero angles, and 116 differ from them only in theta3. None belongs to family (b), which exists by Proposition 2 but was never selected.
 - Of the 32 selected circuits with a noisy simulation at N = 12, 14 have zero angles, 9 differ from them only in theta3, and 9 do not pass Proposition 2. That theta3 does not change noisy outcomes follows from the noise model (supplement, Section 6), not from equality of the ideal laws.
 
 ## 7. Environment
